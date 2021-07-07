@@ -2,7 +2,7 @@
 # The district
 ![photo district](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/district.png)
 
-The district description starts with a Tag District. The district contains all geometrical and physical information about the buildings in it. It is in the district tag that all the information can be found. It is a set of buildings. The District tag can contain at least 2 buildings and can be as big as a city. There are too many tags in the District to put them on this page. They are therefore dispatched in the following pages: 
+The district description starts with a Tag **District**. The district contains all geometrical and physical information about the buildings in it. It is in the district tag that all the information can be found. It is a set of buildings. The District tag can contain at least 2 buildings and can be as big as a city. There are too many tags in the District to put them on this page. They are therefore dispatched in the following pages.
 
 
 
@@ -14,7 +14,7 @@ It is followed by far field obstruction profile, wall types, all building and fi
 
 
 # Far Field Obstruction profile
-In each Tag District there is a Tag FarFieldObstructions that contains the Far Field Obstructions as directions given by Points in azimuth and elevation.
+In each Tag **District** there is a Tag **FarFieldObstructions** that contains the Far Field Obstructions as directions given by Points in azimuth and elevation.
 
 ### Example 
 `<FarFieldObstructions> `<br>`
@@ -26,9 +26,9 @@ In each Tag District there is a Tag FarFieldObstructions that contains the Far F
 
 It defines a profile every 10° in azimuth with an elevation of 2° for the obstruction.
 
-# Wall, roof and ground types 
+# Composite
 
-In each Tag **District** there are as many Tags **Composite** as necessary for the simulation. Each composite contains the physical information about the walls, roofs and grounds: the layers from outside to inside and for each layer the thickness, thermal conductivity, specific heat and density.
+In each Tag **District** there are as many Tags **Composite** as necessary for the simulation. Each composite contains the physical information about the walls, roofs and grounds: the layers from outside to inside and for each layer the name, the thickness, thermal conductivity, specific heat and density.
 
 ### Example 
 
@@ -56,6 +56,18 @@ It defines a composite referred by the id number 8 which contains 4 layers (asph
 Finally, a composite for a Roof or Ground can be simplified by giving only the corresponding U-value. The following example illustrates this last element:
 
 `<Composite id="9" Uvalue=”0.2” name="Minergie">`
+
+### Example 
+
+`<Composite id="4" name="LesosaiBTK W 1" category="Wall">`<br>`
+<Layer Thickness="0.0200" Conductivity="0.8700" Cp="1101.59998" Density="1800" NRE="0" GWP="0" UBP="0"/>`<br>`
+<Layer Thickness="0.1600" Conductivity="0.0360" Cp="601.200012" Density="60" NRE="0" GWP="0" UBP="0"/>`<br>`
+<Layer Thickness="0.0001" Conductivity="0.2000" Cp="1400" Density="960" NRE="0" GWP="0" UBP="0"/>`<br>`
+<Layer Thickness="0.2000" Conductivity="0.3500" Cp="900" Density="1100" NRE="0" GWP="0" UBP="0"/>`<br>`
+<Layer Thickness="0.0200" Conductivity="0.7000" Cp="900" Density="1400" NRE="0" GWP="0" UBP="0"/>`<br>`
+</Composite>`
+
+Here we have added a category. it can be the wall, the roof or the floor. 
 
 ## GroundSurface
 
