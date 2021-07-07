@@ -43,7 +43,7 @@
 # Building
 
 
-* [Energie]()
+
 
 * [SubStation]()
 
@@ -59,7 +59,7 @@
 
 * [Wall](https://github.com/kaemco/CitySim-Solver/wiki/The-building#walls)
 
-* [Floor](https://github.com/GuillaumeDeterville/github-slideshow/wiki/The-building#floors)
+* [Floor](https://github.com/kaemco/CitySim-Solver/wiki/The-building#floors)
 
 * [Occupant](https://github.com/kaemco/CitySim-Solver/wiki/The-building#occupants)
 
