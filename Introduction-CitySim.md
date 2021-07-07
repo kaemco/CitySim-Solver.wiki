@@ -11,4 +11,4 @@ Click here to download [Citysim](http://www.kaemco.ch/download.php)
 
 # How does XML code CitySim work ? 
 
-The organization chart on [this link](https://github.com/GuillaumeDeterville/github-slideshow/wiki/Table-Of-Contents) will help you to understand what the XML code contains. 
+The organization chart on [this link](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents) will help you to understand what the XML code contains. 
