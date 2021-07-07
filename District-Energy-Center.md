@@ -30,9 +30,10 @@ The Storage has attribute “type”, with only one possibility implemented so f
 
 All thermal stations need child elements “Pump”, “TemperatureSetpoint”, “PressureSetpoint” and an energy conversion unit.
 
-`<ThermalStation type="simple" beginDay="1" endDay="365" linkedNodeId="0"> <Pump ... />
-<TemperatureSetpoint ... /> <PressureSetpoint ... />
-<Boiler Pmax="200000" eta_th="0.95"/>
+`<ThermalStation type="simple" beginDay="1" endDay="365" linkedNodeId="0"> <Pump ... />`<br>`
+<TemperatureSetpoint ... /> `<br>`
+<PressureSetpoint ... />`<br>`
+<Boiler Pmax="200000" eta_th="0.95"/>`<br>`
 </ThermalStation>`
 
 ## Pump
