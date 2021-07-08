@@ -40,6 +40,10 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 
 `<Boiler Pmax="3200000.0" eta_th="0.95"/>`
 
+## CoolSource 
+
+
+
 ###  Example for District begin 
 
 `<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
