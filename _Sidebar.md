@@ -51,6 +51,8 @@
 
 * [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
 
+* [CoolSource]()
+
 * [Zones](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zone)
 
 * [HeatTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
