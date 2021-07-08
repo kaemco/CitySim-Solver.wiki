@@ -1,6 +1,7 @@
 # The Building
 
 The Tag **Building** starts with an identification string, an internal air volume, an infiltration rate, a minimum temperature, a maximum temperature and if the building should be thermally simulated or not.
+
 ###  Example
 
 `<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">`
@@ -15,7 +16,30 @@ The tag **building** contains also information about the heat, cool and domestic
 <DHWTank V="0.2" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="50.0" Tmax="70.0" Tcritical="90.0" Tinlet="5.0" />`<br>`
 <CoolTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="5.0" Tmax="20.0"/>`
 
+
+
 They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat of 4180 J/(kg K), the thermal losses of the tank are of 20 W/K, the requested temperature range is between 20°C and 35°C and then 90°C as the critical temperature for the heat tank, 5°C and 20°C for the cool tank and the range is between 50°C and 70°C with a critical temperature of 90°C for the DHW tank and its inlet temperature of the water is given as 5°C.
+
+## HeatSource 
+
+There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** contains the Tag **Substation**. 
+
+### Example 
+
+`<HeatSource beginDay="288" endDay="135">`<br>`
+<Substation linkedNodeId="14" designThermalPower="52042.0" designTempDifference="30.199825648084502" designEpsilon="0.6" type="simple"/>`<br>`
+</HeatSource>`
+
+### Full example for District begin 
+
+`<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
+<HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>`<br>`
+<DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>`<br>`
+<CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>`<br>`
+<HeatSource beginDay="288" endDay="135">`<br>`
+<Substation linkedNodeId="12" designThermalPower="39362.66666666666" designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>`<br>`
+</HeatSource>`<br>`
+</Building>`
 
 # Zone
 
@@ -141,13 +165,7 @@ To introduce this type of element, they must be added as a follow-up:
 
 Sometimes, ones has to be careful, if the surface has to generate shadow in two direction, the same element must appear two times. In both, there is the same vertices but in two opposite direction (v0-v1-v2-v3; v3-v2-v1-v0).
 
-## HeatTank 
 
-### Example 
-
-`<HeatSource beginDay="288" endDay="135">`<br>`
-<Substation linkedNodeId="14" designThermalPower="52042.0" designTempDifference="30.199825648084502" designEpsilon="0.6" type="simple"/>`<br>`
-</HeatSource>`
 
 ## CoolTank 
 
