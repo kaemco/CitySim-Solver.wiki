@@ -24,7 +24,7 @@ In each Tag **District** there is a Tag **FarFieldObstructions** that contains t
 <Point phi="360.0" theta="2.0"/> `<br>`
 </FarFieldObstructions>`
 
-It defines a profile every 10° in azimuth with an elevation of 2° for the obstruction.
+It defines a profile every 10° in azimuth with an elevation of 2° for the obstruction. The first angle defines a horizontal position and theta a vertical position. the bigger theta is, the more relief there is
 
 # Composite
 
@@ -53,7 +53,7 @@ It defines a composite referred by the id number 7 which contains 5 layers and c
 
 It defines a composite referred by the id number 8 which contains 4 layers (asphalt, sand, gravel, molasse) that can be used for a Ground.
 
-Finally, a composite for a Roof or Ground can be simplified by giving only the corresponding U-value. The following example illustrates this last element:
+Finally, a composite for a Roof or Ground (what about wall and floor??) can be simplified by giving only the corresponding U-value. The U-value includes all the parameters of a layer. The following example illustrates this last element:
 
 `<Composite id="9" Uvalue=”0.2” name="Minergie">`
 
@@ -67,7 +67,7 @@ Finally, a composite for a Roof or Ground can be simplified by giving only the c
 <Layer Thickness="0.0200" Conductivity="0.7000" Cp="900" Density="1400" NRE="0" GWP="0" UBP="0"/>`<br>`
 </Composite>`
 
-Here we have added a category. it can be the wall, the roof or the floor. 
+Here we have added a category. it can be the wall, the roof or the floor. NRE, GWP and UBP are ecological indicators. 
 
 ## GroundSurface
 
