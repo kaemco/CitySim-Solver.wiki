@@ -71,7 +71,7 @@
 
 * [ZoneSurface](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zonesurface)
 
-* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building/_edit#heatsource)
+* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
 
 
