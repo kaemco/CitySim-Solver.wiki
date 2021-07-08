@@ -35,7 +35,7 @@
 
 * [GroundSurface](https://github.com/kaemco/CitySim-Solver/wiki/The-district#groundsurface)
 
-* [Shading](https://github.com/kaemco/CitySim-Solver/wiki/The-district#groundsurface)
+* [Shading](https://github.com/kaemco/CitySim-Solver/wiki/The-district#shading-surface)
 
 
 
