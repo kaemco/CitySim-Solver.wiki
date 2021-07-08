@@ -49,11 +49,15 @@
 
 * [ThermalZone]()
 
+* [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
+
 * [Zones](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zone)
 
-* [HeatTank]()
+* [HeatTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
 
-* [CoolTank]()
+* [DHWTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
+
+* [CoolTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
 
 * [Roof](https://github.com/kaemco/CitySim-Solver/wiki/The-building#roofs)
 
