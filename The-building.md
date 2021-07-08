@@ -30,7 +30,15 @@ There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource
 <Substation linkedNodeId="14" designThermalPower="52042.0" designTempDifference="30.199825648084502" designEpsilon="0.6" type="simple"/>`<br>`
 </HeatSource>`
 
-### Full example for District begin 
+HeatSource can also take a **Boiler** like this example : 
+
+`<HeatSource beginDay="288" endDay="135">`<br>`
+<Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>`<br>`
+</HeatSource>`
+
+Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. 
+
+###  Example for District begin 
 
 `<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
 <HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>`<br>`
