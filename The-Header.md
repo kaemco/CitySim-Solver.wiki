@@ -9,4 +9,4 @@ Each XML file starts with a header that contains a Tag **CitySim** followed by a
  <Climate location="./climateFiles/Basel.cli"/>`
 
 It defines a simulation period over the whole year and a reference to the climate file of Basel ([Click here](https://github.com/kaemco/CitySim-Solver/wiki/The-Climate-File) for a description of the file format .cli).
-Please note that springSeed should be an unsigned int coded on 32 bits. For example, any number between 0 and 4 294 967 295.This need to be changed to unique number every time user wants to re-run the simulation to obtain the results from the stochastic models such as occupant models. The "ISO8859-1" express that : 
+Please note that sprngSeed should be an unsigned int coded on 32 bits. For example, any number between 0 and 4 294 967 295.This need to be changed to unique number every time user wants to re-run the simulation to obtain the results from the stochastic models such as occupant models. The "ISO8859-1" express that : 
