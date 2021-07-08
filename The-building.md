@@ -36,7 +36,9 @@ HeatSource can also take a **Boiler** like this example :
 <Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>`<br>`
 </HeatSource>`
 
-Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. 
+Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When you use the boiler for the District Energy Center you should not put a name. For example : 
+
+`<Boiler Pmax="3200000.0" eta_th="0.95"/>`
 
 ###  Example for District begin 
 
@@ -194,7 +196,7 @@ designThermalPower="15000" linkedNodeId="2">`<br>`
 
 ## Substation
 
-To add a **substation** to a building, one must in the scope of tag **Building**, to either the HeatSource or CoolSource child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
+To add a **substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
 number between zero and one, describing the performance to exchange heat (linked to the effectiveness method, see documentation for further detail). Substations also have the attribute “type” which can be “simple” or “prosumer”. For the “simple” type, nothing more is needed. 
 
 ### Example 
