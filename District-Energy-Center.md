@@ -72,8 +72,7 @@ The “affine” needs at least two of attributes “massFlow1”, “massFlow2�
 
 ## Boiler 
 
-We speak about Boiler in the Tag **Building** and more precisely in the Tag **HeatSoure**. 
-
+We speak about Boiler in the Tag **Building** and more precisely in the Tag **HeatSoure**. [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building/_edit#heatsource)
 ## Network 
 
 The **DistrictEnergyCenter** tag contains a child element **Network**. It needs the attribute “soilkValue” in W/(m*K) describing the thermal conductivity of the soil around the pipes. The Network contains many child elements to describe the pipeline graph structure called the “NodePair”s, “ThermalStationNodePair”s, “SubstationNodePair”s and “Pipepair”s.
