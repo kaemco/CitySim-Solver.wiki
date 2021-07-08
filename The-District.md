@@ -95,6 +95,15 @@ Note: by default, grounds will be simulated using the simplified model when the 
 
 In the tag **Trees**, there are as many **Tree** tags as necessary. A Tree tag represents a tree or a simplified forest. It contains one **Leaf** and one or more **Trunc** tags. A **Trunc** tag represents a single side of the trunk, and there are usually at least 4 of them.
 
+`<Trees>`<br>`
+<Tree class="C3" deciduous="false" id="6000" key="Tree6000" leafAreaIndex="1" leafDistance="1" leafWidth="0.1" name="other">`<br>`
+<Leaf LongWaveEmissivity="0.95" ShortWaveReflectance="0.3" id="6001">`<br>`
+</Leaf>`<br>`
+<Trunc LongWaveEmissivity="0.95" ShortWaveReflectance="0.3" id="6002">`<br>`
+</Trunc>`<br>`
+</Tree>`<br>`
+</Trees>`
+
 ### Example 
 
 `<Tree class="C3" deciduous="false" id="34" key="Tree34" leafAreaIndex="1" leafDistance="1" leafWidth="0.1" name="Platane à feuilles d' érable">`<br>`
