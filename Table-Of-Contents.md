@@ -48,23 +48,23 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 
 * [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
-* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#boiler)
 
 * [SubStation](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
 
-* [CoolSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
+* [CoolSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#coolsource)
 
 * [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp)
 
-* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp)
+* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp-hp)
 
 * [ThermalZone]()
 
 * [Zones](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zone)
 
-* [HeatTank]()
+* [HeatTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
 
-* [CoolTank]()
+* [CoolTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
 
 * [Roof](https://github.com/kaemco/CitySim-Solver/wiki/The-building#roofs)
 
