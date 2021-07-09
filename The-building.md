@@ -33,7 +33,7 @@ They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat
 
 ## HeatSource 
 
-There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** contains the Tag **Substation**, **Boiler**, HeatPump but also the Tag **CHP** and **CHP-HP**. The “prosumer” type represents the possibility to inject solar thermal heat into the **network**. To inject the heat, it pumps the fluid from return to supply at a desired mass flow rate to the setpoint temperature, with the setpoint differential pressure. Therefore it needs a pump and a flow control valve. To define these, the substation must have attribute “kvMaxFlowControlValve” which is the maximal flow coefficient of the flow control valve in m^3/h. The Substation must have child elements that define a Pump, a **TemperatureSetpoint** and a **PressureSetpoint.**
+There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** contains the Tag **Substation**, **Boiler**, **HeatPump** but also the Tag **CHP** and **CHP-HP** which represents the Combine Heat and Power and the Combine Heat and Power combined with a HeatPump.The HeatSource tag can only contain one source.  The “prosumer” type represents the possibility to inject solar thermal heat into the **network**. To inject the heat, it pumps the fluid from return to supply at a desired mass flow rate to the setpoint temperature, with the setpoint differential pressure. Therefore it needs a pump and a flow control valve. To define these, the substation must have attribute “kvMaxFlowControlValve” which is the maximal flow coefficient of the flow control valve in m^3/h. The Substation must have child elements that define a Pump, a **TemperatureSetpoint** and a **PressureSetpoint.**
 
 ### Example 
 
@@ -83,11 +83,9 @@ In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolS
 `<CoolSource beginDay="136" endDay="257">`<br>`
 <Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
 linkedNodeId="39"/>`<br>`
-<HeatPump ............>`<br>`
- </CoolSource>`
+</CoolSource>`
 
 The input parameters for the heatPump are 
-
 
 
 # Zone
