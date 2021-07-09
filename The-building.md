@@ -20,9 +20,31 @@ The tag **building** contains also information about the heat, cool and domestic
 
 They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat of 4180 J/(kg K), the thermal losses of the tank are of 20 W/K, the requested temperature range is between 20°C and 35°C and then 90°C as the critical temperature for the heat tank, 5°C and 20°C for the cool tank and the range is between 50°C and 70°C with a critical temperature of 90°C for the DHW tank and its inlet temperature of the water is given as 5°C.
 
+###  Example for District begin 
+
+`<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
+<HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>`<br>`
+<DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>`<br>`
+<CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>`<br>`
+<HeatSource beginDay="288" endDay="135">`<br>`
+<Substation linkedNodeId="12" designThermalPower="39362.66666666666" designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>`<br>`
+</HeatSource>`<br>`
+</Building>`
+
 ## HeatSource 
 
-There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** contains the Tag **Substation**. 
+There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** contains the Tag **Substation**, **Boiler**, HeatPump but also the Tag **CHP** and **CHP-HP**. The “prosumer” type represents the possibility to inject solar thermal heat into the **network**. To inject the heat, it pumps the fluid from return to supply at a desired mass flow rate to the setpoint temperature, with the setpoint differential pressure. Therefore it needs a pump and a flow control valve. To define these, the substation must have attribute “kvMaxFlowControlValve” which is the maximal flow coefficient of the flow control valve in m^3/h. The Substation must have child elements that define a Pump, a **TemperatureSetpoint** and a **PressureSetpoint.**
+
+### Example 
+
+`<HeatSource beginDay="258" endDay="135">`<br>`
+<Substation type="prosumer" kvMaxFlowControlValve="1000" designEpsilon="0.6" designTempDifference="40"
+designThermalPower="15000" linkedNodeId="2">`<br>`
+<TemperatureSetpoint type="constant" targetSupplyTemp="70"/>`<br>`
+<PressureSetpoint type="constant" targetPressureDiff="200000"/>`<br>`
+<Pump efficiencyPump="0.6" n0="1000" a0="1247180" a1="-1640.236" a2="-0.00016031"/> `<br>`
+</Substation>`<br>`
+</HeatSource>`
 
 ### Example 
 
@@ -40,20 +62,33 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 
 `<Boiler Pmax="3200000.0" eta_th="0.95"/>`
 
+## SubStation
+
+To add a **substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
+number between zero and one, describing the performance to exchange heat (linked to the effectiveness method, see documentation for further detail). Substations also have the attribute “type” which can be “simple” or “prosumer”. For the “simple” type, nothing more is needed. 
+
+### Example 
+
+`<CoolSource beginDay="136" endDay="257">`<br>`
+<Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
+linkedNodeId="39"/>`<br>`
+ </CoolSource>`
+
 ## CoolSource 
 
+In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolSource** there is a Tag **Substation** and a **HeatPump**.
+
+### Example 
+
+`<CoolSource beginDay="136" endDay="257">`<br>`
+<Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
+linkedNodeId="39"/>`<br>`
+<HeatPump ............>`<br>`
+ </CoolSource>`
+
+The input parameters for the heatPump are 
 
 
-###  Example for District begin 
-
-`<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
-<HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>`<br>`
-<DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>`<br>`
-<CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>`<br>`
-<HeatSource beginDay="288" endDay="135">`<br>`
-<Substation linkedNodeId="12" designThermalPower="39362.66666666666" designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>`<br>`
-</HeatSource>`<br>`
-</Building>`
 
 # Zone
 
@@ -183,29 +218,3 @@ Sometimes, ones has to be careful, if the surface has to generate shadow in two 
 
 ## CoolTank 
 
-## HeatSource
-
-The “prosumer” type represents the possibility to inject solar thermal heat into the **network**. To inject the heat, it pumps the fluid from return to supply at a desired mass flow rate to the setpoint temperature, with the setpoint differential pressure. Therefore it needs a pump and a flow control valve. To define these, the substation must have attribute “kvMaxFlowControlValve” which is the maximal flow coefficient of the flow control valve in m^3/h. The Substation must have child elements that define a Pump, a **TemperatureSetpoint** and a **PressureSetpoint.**
-
-### Example 
-
-`<HeatSource beginDay="258" endDay="135">`<br>`
-<Substation type="prosumer" kvMaxFlowControlValve="1000" designEpsilon="0.6" designTempDifference="40"
-designThermalPower="15000" linkedNodeId="2">`<br>`
-<TemperatureSetpoint type="constant" targetSupplyTemp="70"/>`<br>`
-<PressureSetpoint type="constant" targetPressureDiff="200000"/>`<br>`
-<Pump efficiencyPump="0.6" n0="1000" a0="1247180" a1="-1640.236" a2="-0.00016031"/> `<br>`
-</Substation>`<br>`
-</HeatSource>`
-
-## Substation
-
-To add a **substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
-number between zero and one, describing the performance to exchange heat (linked to the effectiveness method, see documentation for further detail). Substations also have the attribute “type” which can be “simple” or “prosumer”. For the “simple” type, nothing more is needed. 
-
-### Example 
-
-`<CoolSource beginDay="136" endDay="257">`<br>`
-<Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
-linkedNodeId="39"/>`<br>`
- </CoolSource>`
