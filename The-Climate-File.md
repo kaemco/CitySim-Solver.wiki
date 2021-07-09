@@ -1,6 +1,6 @@
 # The header 
 
-Each Climate File (.cli format) starts with a header that contains the city, and its geographical position.
+Each Climate File (.cli format) starts with a header that contains the city, and its geographical position. To provide you with the necessary information to create a .cli file, consult the city in which you want to carry out your study or contact a weather station.
 
 ### Example 
 
