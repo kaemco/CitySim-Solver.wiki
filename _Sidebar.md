@@ -75,11 +75,11 @@
 
 * [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
-* [HeatPump]()
+* [HeatPump](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
-* [CHP]()
+* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
-* [CHP-HP]()
+* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
 
 
