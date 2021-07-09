@@ -15,4 +15,6 @@ The organization chart on [this link](https://github.com/kaemco/CitySim-Solver/w
 
 # General diagram
 
+![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/DIagrammeGeneral.png)
+
 
