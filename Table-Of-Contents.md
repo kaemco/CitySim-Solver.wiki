@@ -44,9 +44,19 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 ![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/Diagramme%20Building.png)
 
 
+* [Building](https://github.com/kaemco/CitySim-Solver/wiki/The-building#the-building)
 
+* [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
-* [SubStation]()
+* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+
+* [SubStation](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
+
+* [CoolSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
+
+* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+
+* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
 
 * [ThermalZone]()
 
