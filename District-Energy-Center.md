@@ -22,7 +22,7 @@ The “seasonalStorageHeating” type can be used with prosumer substations and 
 
 ## Storage
 
-The Storage has attribute “type”, with only one possibility implemented so far called “simple”. The “simple” type needs attributes “initialTemperature” which describes the storages’s temperature at the start of the simulation in degrees Celsuis and “heatCapacity” in J/kg.
+In each Tag **TermalStation** there is a Tag **Storage** has attribute “type”, with only one possibility implemented so far called “simple”. The “simple” type needs attributes “initialTemperature” which describes the storages’s temperature at the start of the simulation in degrees Celsuis and “heatCapacity” in J/kg.
 
 `<Storage type="simple" initialTemperature="30" heatCapacity="10000000000"/>`
 
