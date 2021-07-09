@@ -64,6 +64,19 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 
 `<Boiler Pmax="3200000.0" eta_th="0.95"/>`
 
+## HeatPump
+
+`<HeatSource>`<br>`
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
+</HeatSource>`
+
+
+`<CoolSource>`<br>`
+<HeatPump Pmax="1.0E7" eta_tech="0.3" Ttarget="5.0" Tsource="ground" position="v ertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
+</CoolSource>`
+
+It defines a heat pump for heating (as heat source) or cooling (as cool source) with a maximum power of 1000 W, a technical efficiency of 0.3, a ground source with vertical pipes from 5m to 10m deep in a soil thermal diffusivity of 0.07 m2/day. As heat source, the target temperature is 55°C and as cool source, the target temperature is 5°C.
+
 ## CHP
 
 The HeatSource tag can also take CHP as a source which represents the combined Heat and Power. 
@@ -71,14 +84,26 @@ The HeatSource tag can also take CHP as a source which represents the combined H
 ### Example 
 
 `<HeatSource beginDay="288" endDay="135">`<br>`
-<CHP Pmax="500000" eta_th="0.35" eta_el="0.60" minPastLoadcoeff="0.4"/>`<br>`
+<CHP Pmax="500000" eta_th="0.35" eta_el="0.60" minPastLoadcoeff="0.2"/>`<br>`
 </HeatSource>`
 
-It defines the maximum power = 500000 W, eta_th = 0.35 is thermal efficiency, eta_el = 0.60 is electric efficiency and minPastloadcoeff = 0.4 is ........  dimensionless. 
+It defines a cogeneration system (heat and power) with a maximum thermal power of 1000 W, a thermal efficiency of 0.6 and an electrical efficiency of 0.4, a minimum part load coefficient of 0.2 (under which the cogeneration device does not start).
+
 
 ## CHP-HP 
 
-In the Tag **HeatSource** there could be a **CHP-HP** which represents a heatpump combined with a combined heat and power. 
+In the Tag **HeatSource** there could be a **CHP-HP** which represents a heatpump combined with a combined heat and power. The cogeneration system can be coupled with a heat pump, in which the electricity produced is used to drive the heat pump. 
+
+### Example 
+
+
+`<HeatSource>
+<CHP-HP Pmax="1000" eta_th="0.6" eta_el="0.4" minPartLoadCoeff="0.2">`<br>`
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
+</CHP-HP>`<br>`
+</HeatSource>`
+
+we have the same parameters as for the CHP but in addition we have to add a HeatPump to complete the parameters. 
 
 ## Substation
 
@@ -100,7 +125,7 @@ In Tag **HeatSource** there may be a **SubstationHP** which means that the subst
 <SubstationHP linkedNodeId="7" designThermalPower="360000" designTempDifference="5" designEpsilon="0.6" type="simple" Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" position="vertical" depth="5" z1="10" alpha="0.07"/>`<br>`
 </HeatSource>`
 
-The input parameters for the **SubstationHP** are the same as for the Substation. The additional parameters are those that characterise the HeatPump. 
+The input parameters for the **SubstationHP** are the same as for the Substation. The additional parameters are those that characterise the HeatPump. Pmax represents the electrical capacity of the HeatPump. 
 
 
 
