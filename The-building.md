@@ -48,7 +48,7 @@ designThermalPower="15000" linkedNodeId="2">`<br>`
 
 ## Boiler
 
-HeatSource can also take a **Boiler** like this example : 
+**HeatSource** Tag can also take a **Boiler** like this example : 
 
 `<HeatSource beginDay="288" endDay="135">`<br>`
 <Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>`<br>`
@@ -93,7 +93,7 @@ linkedNodeId="39"/>`<br>`
 
 ## CoolSource 
 
-In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolSource** there is a Tag **Substation** and a **HeatPump**.
+In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolSource** there is a Tag **Substation** or a **HeatPump**.
 
 ### Example 
 
@@ -102,7 +102,7 @@ In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolS
 linkedNodeId="39"/>`<br>`
 </CoolSource>`
 
-The input parameters for the heatPump are 
+The input parameters for the CoolSource are the same as **HeatSource**. **HeatSource** and **CoolSource** are in fact the same sources but it is their parameters that will differentiate them.
 
 
 # Zone
