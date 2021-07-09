@@ -54,9 +54,9 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 
 * [CoolSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
 
-* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp)
 
-* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
+* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp)
 
 * [ThermalZone]()
 
