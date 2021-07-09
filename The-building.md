@@ -62,6 +62,16 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 
 `<Boiler Pmax="3200000.0" eta_th="0.95"/>`
 
+The HeatSource tag can also take CHP as a source which represents the combined Heat and Power. 
+
+### Example 
+
+`<HeatSource beginDay="288" endDay="135">`<br>`
+<CHP Pmax="500000" eta_th="0.35" eta_el="0.60" minPastLoadcoeff="0.4"/>`<br>`
+</HeatSource>`
+
+It defines the maximum power = 500000 W, eta_th = 0.35 is thermal efficiency, eta_el = 0.60 is electric efficiency and minPastloadcoeff = 0.4 is ........  
+
 ## SubStation
 
 To add a **substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
