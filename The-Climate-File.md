@@ -31,5 +31,12 @@ The azimuth for the Wind direction are given as °North clockwise.
 
 Your .cli file must be coded as a table. 
 
-### Example 
+### Example
+
+ ![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/example%20climate.png)
+
+
+
+
+
 
