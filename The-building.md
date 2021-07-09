@@ -46,11 +46,7 @@ designThermalPower="15000" linkedNodeId="2">`<br>`
 </Substation>`<br>`
 </HeatSource>`
 
-### Example 
-
-`<HeatSource beginDay="288" endDay="135">`<br>`
-<Substation linkedNodeId="14" designThermalPower="52042.0" designTempDifference="30.199825648084502" designEpsilon="0.6" type="simple"/>`<br>`
-</HeatSource>`
+## Boiler
 
 HeatSource can also take a **Boiler** like this example : 
 
@@ -62,6 +58,8 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 
 `<Boiler Pmax="3200000.0" eta_th="0.95"/>`
 
+## CHP
+
 The HeatSource tag can also take CHP as a source which represents the combined Heat and Power. 
 
 ### Example 
@@ -70,11 +68,20 @@ The HeatSource tag can also take CHP as a source which represents the combined H
 <CHP Pmax="500000" eta_th="0.35" eta_el="0.60" minPastLoadcoeff="0.4"/>`<br>`
 </HeatSource>`
 
-It defines the maximum power = 500000 W, eta_th = 0.35 is thermal efficiency, eta_el = 0.60 is electric efficiency and minPastloadcoeff = 0.4 is ........  
+It defines the maximum power = 500000 W, eta_th = 0.35 is thermal efficiency, eta_el = 0.60 is electric efficiency and minPastloadcoeff = 0.4 is ........  dimensionless. 
 
-## SubStation
+## SubstationHP
 
-To add a **substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
+In Tag **HeatSource** there may be a **SubstationHP** which means that the substation behaves like a HeatPump. 
+
+` <HeatSource beginDay="258" endDay="135">`<br>`
+<SubstationHP linkedNodeId="7" designThermalPower="360000" designTempDifference="5" designEpsilon="0.6" type="simple" Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" position="vertical" depth="5" z1="10" alpha="0.07"/>`<br>`
+</HeatSource>`
+
+
+## Substation
+
+To add a **Substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
 number between zero and one, describing the performance to exchange heat (linked to the effectiveness method, see documentation for further detail). Substations also have the attribute “type” which can be “simple” or “prosumer”. For the “simple” type, nothing more is needed. 
 
 ### Example 
