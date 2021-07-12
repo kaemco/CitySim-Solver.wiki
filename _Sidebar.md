@@ -102,10 +102,10 @@
 
 * [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/DIstrict-Energy-Center#boiler)
 
-* [NoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#network)
+* [NoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#nodepair)
 
-* [ThermalStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#network)
+* [ThermalStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#nodepair)
 
-* [SubStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#network)
+* [SubStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#nodepair)
 
-* [PipePair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#network)
+* [PipePair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#pipepair)
