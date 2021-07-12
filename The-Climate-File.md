@@ -5,7 +5,9 @@ Each Climate File (.cli format) starts with a header that contains the city, and
 
 ### Example 
 
-`Basel 47.55,7.583,316,1`
+```XML
+Basel 47.55,7.583,316,1
+```
 
 It defines Basel’s latitude, longitude, altitude and meridian (in hours positive in the east direction). 
 
