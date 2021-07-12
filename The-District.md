@@ -8,7 +8,7 @@ The district description starts with a Tag **District**. The district contains a
 
 ### Example 
 
-`<District>`
+
 
 It is followed by far field obstruction profile, wall types, all building and finally ground surfaces.
 
