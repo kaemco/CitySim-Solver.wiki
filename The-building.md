@@ -4,18 +4,20 @@ Here all physical information about the buildings must be provided.
 The Tag **Building** starts with an identification string, an internal air volume, an infiltration rate, a minimum temperature, a maximum temperature and if the building should be thermally simulated or not.
 
 ###  Example
-
-`<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">`
+```XML
+<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">
+```
 
 It defines the building identified with the string "buil34", an infiltration rate of 0.4 volume per hour, a minimum set point temperature of 21°C, a maximum set point temperature of 26°C, an irradiance cut-off for the automatic blinds to 100 W/m2 with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
 
 The tag **building** contains also information about the heat, cool and domestic hot water (DHW) tanks that are in between the energy conversion systems and the space heating, cooling and domestic hot water demands. DHW means Daily Hot Water. 
 
 ### Example 
-
-`<HeatTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="30.0" Tmax="35.0" Tcritical="90.0"/> `<br>`
-<DHWTank V="0.2" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="50.0" Tmax="70.0" Tcritical="90.0" Tinlet="5.0" />`<br>`
-<CoolTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="5.0" Tmax="20.0"/>`
+```XML
+<HeatTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="30.0" Tmax="35.0" Tcritical="90.0"/> 
+<DHWTank V="0.2" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="50.0" Tmax="70.0" Tcritical="90.0" Tinlet="5.0" />
+<CoolTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="5.0" Tmax="20.0"/>
+```
 
 
 
@@ -23,58 +25,66 @@ They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat
 
 ###  Example for District begin 
 
-`<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
-<HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>`<br>`
-<DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>`<br>`
-<CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>`<br>`
-<HeatSource beginDay="288" endDay="135">`<br>`
-<Substation linkedNodeId="12" designThermalPower="39362.66666666666" designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>`<br>`
-</HeatSource>`<br>`
-</Building>`
+```XML
+<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
+<HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>
+<DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>
+<CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>
+<HeatSource beginDay="288" endDay="135">
+<Substation linkedNodeId="12" designThermalPower="39362.66666666666" designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>
+</HeatSource>
+</Building>
+```
 
 ## HeatSource 
 
 There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** can contain the Tag **Substation**, **Boiler**, **HeatPump** but also the Tag **CHP** and **CHP-HP** which represents the Combine Heat and Power and the Combine Heat and Power combined with a HeatPump.The HeatSource tag can only contain one source. For example : 
 
-`<HeatSource beginDay="288" endDay="135">`<br>`
-<Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>`<br>`
-</HeatSource>`
+```XML
+<HeatSource beginDay="288" endDay="135">
+<Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>
+</HeatSource>
+```
 
 A special feature of the HeatSource is the prosumer. The “prosumer” type represents the possibility to inject solar thermal heat into the **network**. To inject the heat, it pumps the fluid from return to supply at a desired mass flow rate to the setpoint temperature, with the setpoint differential pressure. Therefore it needs a pump and a flow control valve. To define these, the substation must have attribute “kvMaxFlowControlValve” which is the maximal flow coefficient of the flow control valve in m^3/h. The Substation must have child elements that define a Pump, a **TemperatureSetpoint** and a **PressureSetpoint.**
 
 ### Example 
 
-`<HeatSource beginDay="258" endDay="135">`<br>`
+```XML
+<HeatSource beginDay="258" endDay="135">
 <Substation type="prosumer" kvMaxFlowControlValve="1000" designEpsilon="0.6" designTempDifference="40"
-designThermalPower="15000" linkedNodeId="2">`<br>`
-<TemperatureSetpoint type="constant" targetSupplyTemp="70"/>`<br>`
-<PressureSetpoint type="constant" targetPressureDiff="200000"/>`<br>`
-<Pump efficiencyPump="0.6" n0="1000" a0="1247180" a1="-1640.236" a2="-0.00016031"/> `<br>`
-</Substation>`<br>`
-</HeatSource>`
+designThermalPower="15000" linkedNodeId="2">
+<TemperatureSetpoint type="constant" targetSupplyTemp="70"/>
+<PressureSetpoint type="constant" targetPressureDiff="200000"/>
+<Pump efficiencyPump="0.6" n0="1000" a0="1247180" a1="-1640.236" a2="-0.00016031"/> 
+</Substation>
+</HeatSource>
+```
 
 ## Boiler
 
 **HeatSource** Tag can also take a **Boiler** like this example : 
 
-`<HeatSource beginDay="288" endDay="135">`<br>`
+```XML
+<HeatSource beginDay="288" endDay="135">`<br>`
 <Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>`<br>`
-</HeatSource>`
+</HeatSource>
+```
 
 Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When you use the boiler for the District Energy Center you should not put a name. For example : 
 
-`<Boiler Pmax="3200000.0" eta_th="0.95"/>`
+```XML
+<Boiler Pmax="3200000.0" eta_th="0.95"/>
+```
 
 ## HeatPump
 
-`<HeatSource>`<br>`
+```XML
+<HeatSource>`<br>`
 <HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
-</HeatSource>`
+</HeatSource>
+```
 
-
-`<CoolSource>`<br>`
-<HeatPump Pmax="1.0E7" eta_tech="0.3" Ttarget="5.0" Tsource="ground" position="v ertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
-</CoolSource>`
 
 It defines a heat pump for heating (as heat source) or cooling (as cool source) with a maximum power of 1000 W, a technical efficiency of 0.3, a ground source with vertical pipes from 5m to 10m deep in a soil thermal diffusivity of 0.07 m2/day. As heat source, the target temperature is 55°C and as cool source, the target temperature is 5°C.
 
@@ -84,9 +94,11 @@ The HeatSource tag can also take CHP as a source which represents the combined H
 
 ### Example 
 
-`<HeatSource beginDay="288" endDay="135">`<br>`
-<CHP Pmax="500000" eta_th="0.35" eta_el="0.60" minPastLoadcoeff="0.2"/>`<br>`
-</HeatSource>`
+```XML
+<HeatSource beginDay="288" endDay="135">
+<CHP Pmax="500000" eta_th="0.35" eta_el="0.60" minPastLoadcoeff="0.2"/>
+</HeatSource>
+```
 
 It defines a cogeneration system (heat and power) with a maximum thermal power of 1000 W, a thermal efficiency of 0.6 and an electrical efficiency of 0.4, a minimum part load coefficient of 0.2 (under which the cogeneration device does not start).
 
@@ -97,12 +109,13 @@ In the Tag **HeatSource** there could be a **CHP-HP** which represents a heatpum
 
 ### Example 
 
-
-`<HeatSource>
-<CHP-HP Pmax="1000" eta_th="0.6" eta_el="0.4" minPartLoadCoeff="0.2">`<br>`
-<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
-</CHP-HP>`<br>`
-</HeatSource>`
+```XML
+<HeatSource>
+<CHP-HP Pmax="1000" eta_th="0.6" eta_el="0.4" minPartLoadCoeff="0.2">
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
+</CHP-HP>
+</HeatSource>
+```
 
 we have the same parameters as for the CHP but in addition we have to add a HeatPump to complete the parameters. 
 
@@ -113,18 +126,22 @@ number between zero and one, describing the performance to exchange heat (linked
 
 ### Example 
 
-`<CoolSource beginDay="136" endDay="257">`<br>`
+```XML
+<CoolSource beginDay="136" endDay="257">
 <Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
-linkedNodeId="39"/>`<br>`
- </CoolSource>`
+linkedNodeId="39"/>
+ </CoolSource>
+```
 
 ## SubstationHP
 
 In Tag **HeatSource** there may be a **SubstationHP** which means that the substation behaves like a HeatPump. 
 
-` <HeatSource beginDay="258" endDay="135">`<br>`
-<SubstationHP linkedNodeId="7" designThermalPower="360000" designTempDifference="5" designEpsilon="0.6" type="simple" Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" position="vertical" depth="5" z1="10" alpha="0.07"/>`<br>`
-</HeatSource>`
+```XML
+<HeatSource beginDay="258" endDay="135">
+<SubstationHP linkedNodeId="7" designThermalPower="360000" designTempDifference="5" designEpsilon="0.6" type="simple" Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" position="vertical" depth="5" z1="10" alpha="0.07"/>
+</HeatSource>
+```
 
 The input parameters for the **SubstationHP** are the same as for the Substation. The additional parameters are those that characterise the HeatPump. Pmax represents the electrical capacity of the HeatPump. 
 
@@ -136,10 +153,12 @@ In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolS
 
 ### Example 
 
-`<CoolSource beginDay="136" endDay="257">`<br>`
+```XML
+<CoolSource beginDay="136" endDay="257">
 <Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
-linkedNodeId="39"/>`<br>`
-</CoolSource>`
+linkedNodeId="39"/
+</CoolSource>
+```
 
 The input parameters for the CoolSource are the same as **HeatSource**. **HeatSource** and **CoolSource** are in fact the same sources but it is their parameters that will differentiate them.
 
@@ -151,20 +170,22 @@ Moreover, it contains the zone id, volume, the total losses due to linear and po
 
 ### Example 
 
-`<Zone id="1" Volume="1179.0686399999995" Psi="0.3" GroundFloor="false">`<br>`
- <Occupants ...>`<br>`
-<Walls ... >`<br>`
+```XML
+<Zone id="1" Volume="1179.0686399999995" Psi="0.3" GroundFloor="false">
+ <Occupants ...>
+<Walls ... >
 ...`<br>`
-< /Walls>`<br>`
-<Roofs ... >`<br>`
+< /Walls>
+<Roofs ... >
 ...
-</Roofs>`<br>`
-<Floors ... >`<br>`
+</Roofs>
+<Floors ... >
 ...
 </Floors>`<br>`
- <ZoneSurface ... >`<br>`
- ... </ZoneSurface>`<br>`
- </Zone>`
+ <ZoneSurface ... >
+ ... </ZoneSurface>
+ </Zone>
+```
 
 It defines a zone with an id of 1, a volume of about 1179 m3, total losses due to thermal bridges of 0.3 W/K and not at the ground level. Moreover, the Zone may contain Occupants, Walls, Roofs, Floors and ZoneSurfaces that are defined in what follows.
 
@@ -183,25 +204,29 @@ In each Tag **Zone** there are as many Tags **Walls** as necessary to describe t
 
 ### Example 
 
-`<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">`<br>`
-<V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>`<br>`
-<V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>`<br>`
-<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/> `<br>`
-<V3 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>`<br>`
- </Wall>`
+```XML
+<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
+<V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
+<V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
+<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/> 
+<V3 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>
+ </Wall>
+```
 
 It defines a wall with 4 vertices, of type 7, with all other parameters easily readable in the XML format. The walls can be fitted with photo-voltaic panels and/or solar heaters, and for that the Wall tag can be completed with details about the panel(s).
 
 ### Example 
 
-`<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">`<br>`
-<PV pvRatio="0.5" Pmp="120" Ac="1.07" Tref="25" Tcnoct="47" muVoc="-0.08" Vmp="16.8"/>`<br>`
-<ST stRatio="0.1" eta0="0.778" a1="3.59" a2="0.0096"/>`<br>`
-<V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>`<br>`
- <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>`<br>`
-<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>`<br>`
-<V3 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>`<br>`
-</Wall>`
+```XML
+<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
+<PV pvRatio="0.5" Pmp="120" Ac="1.07" Tref="25" Tcnoct="47" muVoc="-0.08" Vmp="16.8"/>
+<ST stRatio="0.1" eta0="0.778" a1="3.59" a2="0.0096"/>
+<V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
+ <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
+<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>
+<V3 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>
+</Wall>
+```
 
 It defines that PV panels from BP Solar identified by SX-120S cover 50% of the wall (pvRatio) are installed together with a solar heater Conergy Aldo 240 that covers 10% of the wall. Moreover the wall is not referring to a wall type, but rather giving a U-value. This also defines solar thermal panel with 10% of wall cover, efficiency as 77.8% (eta0) and a1 (3.59) and a2 (0.0096) are the heat loss coefficients that can be obtained from the specification sheet from the manufacturer.
 Note: by default when no openableRatio is given for the glazings, its value is assumed to be 25%. In a thermal zone, all the walls must have the same type, but not necessary the same U-values.
@@ -210,24 +235,28 @@ Note: by default when no openableRatio is given for the glazings, its value is a
 
 In each Tag **Zone** there are as many Tags **Roofs** as necessary to describe the building's roof. The roofs are a simplified version of the walls, they can be defined by roof type (for which the U-value will be calculated by the solver) or attributed directly with a roof U-value within a Composite.
 
-`<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
-<V0 x="156.28604298012556" y="-87.43429282902677" z="20.0"/>`<br>`
-<V1 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>`<br>`
-<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>`<br>`
-<V3 x="56.33630857784846" y="-87.43429282902677" z="20.0"/>`<br>`
-</Roof>`
+```XML
+<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
+<V0 x="156.28604298012556" y="-87.43429282902677" z="20.0"/>
+<V1 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>
+<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>
+<V3 x="56.33630857784846" y="-87.43429282902677" z="20.0"/>
+</Roof>
+```
 
 It defines a roof with 4 vertices and a composite of type 9, with all other parameters easily readable in the XML format. The roofs can be fitted with PV panels just like the walls. Also, roofs can be fitted with micro wind turbine and the Roof tag can be completed with details about the wind turbine and its location characteristics. 
 
 ### Example 
 
-`<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
+```XML
+<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
 <MicroWindTurbine cutInSpeed="3" ratedSpeed="14" cutOutSpeed="16" c1="28.98" c2="-66.63" c3="180.8" airDensity="1.2" Height="2" Gamma="0.25" Alpha="0.67"/>`<br>`
-<V0 x="156.28604298012556" y="-87.43429282902677" z="20.0"/>`<br>`
- <V1 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>`<br>`
-<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>`<br>`
-<V3 x="56.33630857784846" y="-87.43429282902677" z="20.0"/>`<br>`
- </Roof>`
+<V0 x="156.28604298012556" y="-87.43429282902677" z="20.0"/>
+ <V1 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>
+<V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>
+<V3 x="56.33630857784846" y="-87.43429282902677" z="20.0"/>
+ </Roof>
+```
 
 It defines a MicroWindTurbine with cut-in speed of 3 m/s, rated speed of 12 m/s, cut-out speed of 16 m/s and curve fitting coefficients c1, c2 and c3. These coefficients can be obtained by fitting the power curve obtained from the manufactures with a polynomial function between the cut-in speed and the rated speed. For example, in the Figure below, the power curve is fitted from 3 m/s to 14 m/s and c1 is 28.96, c2 is -66.63 and c3 is 180.8.
 The airDensity parameter of 1.2 kg/m3 is the atmospheric air density in which the micro wind turbine was tested and provided in the specification sheet from the manufacturer. The turbine hub height is 2 m, and Alpha of 0.25 and Gamma of 0.67 are parameters from the terrain description around the turbine (see the Table below).
@@ -239,12 +268,14 @@ In each Tag **Zone** there are as many Tags **Floors** as necessary to describe 
 
 ### Example 
 
-`<Floor id="54" type="10">
-<V0 x="56.33630857784846" y="-87.43429282902677" z="0.0"/>`<br>`
- <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>`<br>` 
-<V2 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>`<br>`
- <V3 x="156.28604298012556" y="-87.43429282902677" z="0.0"/>`<br>`
-</Floor>`
+```XML
+<Floor id="54" type="10">
+<V0 x="56.33630857784846" y="-87.43429282902677" z="0.0"/>
+ <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
+<V2 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
+ <V3 x="156.28604298012556" y="-87.43429282902677" z="0.0"/>
+</Floor>
+```
 
 ## ZoneSurface
 
@@ -259,12 +290,14 @@ It refers to a vertical wall type number 9 of area 15m2 in contact with zone 2
 Some parts of the building may create shade on other parts but does not count towards the calculation of the heated volume, such as the overhanging roofs, for example. 
 To introduce this type of element, they must be added as a follow-up:
 
-`<Surface id="54" type="10” ShortWaveReflectance="0.2">`<br>`
-<V0 x="56.33630857784846" y="-87.43429282902677" z="0.0"/>`<br>`
-<V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>`<br>`
-<V2 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>`<br>`
- <V3 x="156.28604298012556" y="-87.43429282902677" z="0.0"/>`<br>`
-</Surface>`
+```XML
+<Surface id="54" type="10” ShortWaveReflectance="0.2">
+<V0 x="56.33630857784846" y="-87.43429282902677" z="0.0"/>
+<V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
+<V2 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
+ <V3 x="156.28604298012556" y="-87.43429282902677" z="0.0"/>
+</Surface>
+```
 
 Sometimes, ones has to be careful, if the surface has to generate shadow in two direction, the same element must appear two times. In both, there is the same vertices but in two opposite direction (v0-v1-v2-v3; v3-v2-v1-v0).
 
