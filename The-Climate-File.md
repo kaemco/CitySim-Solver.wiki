@@ -1,5 +1,6 @@
 # The header 
 
+CitySim needs a .cli file that contains all weather and climate data. You can find this data on the [Meteonorm](https://meteonorm.com/) website. If your .cli file does not contain the field topology, you will need to provide CitySim with a .hor file that investigates the far field obstruction of the skyline. You can also create a .hor file with the help of Meteonorm.
 Each Climate File (.cli format) starts with a header that contains the city, and its geographical position. To provide you with the necessary information to create a .cli file, consult the city in which you want to carry out your study or contact a weather station.
 
 ### Example 
