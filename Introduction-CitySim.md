@@ -17,4 +17,10 @@ The organization chart on [this link](https://github.com/kaemco/CitySim-Solver/w
 
 ![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/DIagrammeGeneral.png)
 
+*[XML](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents)
+
+*[Climate](https://github.com/kaemco/CitySim-Solver/wiki/The-Climate-File)
+
+*[CitySimSolver](http://www.kaemco.ch/)
+
 
