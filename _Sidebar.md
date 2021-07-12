@@ -49,11 +49,9 @@
 
 * [SubStation](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
 
-* [ThermalZone]()
+* [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
 
-* [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
-
-* [CoolSource]()
+* [CoolSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#coolsource)
 
 * [Zones](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zone)
 
@@ -75,13 +73,13 @@
 
 * [ZoneSurface](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zonesurface)
 
-* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#boiler)
 
-* [HeatPump](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+* [HeatPump](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatpump)
 
-* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp)
 
-* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp-hp)
 
 
 
