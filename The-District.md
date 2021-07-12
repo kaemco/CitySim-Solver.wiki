@@ -67,7 +67,7 @@ Finally, a composite for a Roof or Ground (what about wall and floor??) can be s
 <Layer Thickness="0.0200" Conductivity="0.7000" Cp="900" Density="1400" NRE="0" GWP="0" UBP="0"/>`<br>`
 </Composite>`
 
-Here we have added a category. it can be the wall, the roof or the floor. NRE, GWP and UBP are ecological indicators. 
+Here we have added a category. It can be the wall, the roof or the floor. NRE, GWP and UBP are ecological indicators. 
 
 ## GroundSurface
 
@@ -76,7 +76,8 @@ In the Tag **GroundSurfaces** there are as many Tags **Ground** as necessary to 
 ### Example 
 
 `<GroundSurface>`<br>`
-<Ground id="55" ShortWaveReflectance="0.2" type="8" kfactor="1" detailedSimulation ="true"> <V0 x="15" y="30" z="0.0"/>`<br>`
+<Ground id="55" ShortWaveReflectance="0.2" type="8" kfactor="1" detailedSimulation ="true">`<br>`
+<V0 x="15" y="30" z="0.0"/>`<br>`
 <V1 x="15 " y="25 " z="0.0"/>`<br>`
 <V2 x="40 " y="25 " z="0.0"/>`<br>`
 </Ground>`<br>`
@@ -89,6 +90,7 @@ In the Tag **GroundSurfaces** there are as many Tags **Ground** as necessary to 
 
 It refers to two triangular ground surfaces of type number 8 and of shortwave reflectance 0.2 and 0.3. kfactor represents the green surface where 0 represents no green (such as asphalt, cemented, concrete, etc.) and 1 represents a fully watered green surface.
 For the ground surface id 55, detailedSimulation is true which represents a detailed calculation of the ground surface temperature without lumping the different layers present inside the ground. This consumes more computational time but is more accurate whereas simplified represents a lumped model which is faster in computation and less accurate.
+
 Note: by default, grounds will be simulated using the simplified model when the detail tag is missing.
 
 ## Trees
