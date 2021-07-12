@@ -1,6 +1,7 @@
 # The occupant profile
 
-In each Tag **District** there are as many Tags **Occupant profile** as necessary for the simulation. Each occupant profile type contains daily occupancy profile and yearly profile.
+In this section you will find everything related to human activity in buildings. 
+In each Tag **District** there are as many Tags **Occupant profile** as necessary for the simulation. It represents the human activity per day (how many people are in the building per day). Each occupant profile type contains daily occupancy profile and yearly profile.
 
 ### Example 
 
@@ -45,7 +46,7 @@ The activity will be chosen based on the random number generated between 0 and 1
 
 # DHW Profile
 
-In each Tag **District** there are as many Tags **DHW profile** as necessary for the simulation. Each **DHW profile** type contains daily DHW profile and yearly profile. DHW profile represents water consumption per hour.
+In each Tag **District** there are as many Tags **DHW profile** as necessary for the simulation. Witch means Daily Hot Water. Each **DHW profile** type contains daily DHW profile and yearly profile. DHW profile represents water consumption per hour.
 
 ### Example
 
@@ -62,7 +63,7 @@ It defines yearly DHW profile identified with id number 1 and di represents the 
 
 # Device types
 
-In each Tag **District** there are as many Tags **DeviceType** as necessary for the simulation. Each device type contains different devices and for each device the average power (W), the sensible heat gain convective and radiative fractions and the hourly mean usage probability [0,1].
+In each Tag **District** there are as many Tags **DeviceType** as necessary for the simulation. It represents the use of electrical appliances that consume a certain amount of power and a probability of its use. Each device type contains different devices and for each device the average power (W), the sensible heat gain convective and radiative fractions and the hourly mean usage probability [0,1].
 
 ### Example 
 
