@@ -1,5 +1,6 @@
 # The Building
 
+Here all physical information about the buildings must be provided.
 The Tag **Building** starts with an identification string, an internal air volume, an infiltration rate, a minimum temperature, a maximum temperature and if the building should be thermally simulated or not.
 
 ###  Example
@@ -8,7 +9,7 @@ The Tag **Building** starts with an identification string, an internal air volum
 
 It defines the building identified with the string "buil34", an infiltration rate of 0.4 volume per hour, a minimum set point temperature of 21°C, a maximum set point temperature of 26°C, an irradiance cut-off for the automatic blinds to 100 W/m2 with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
 
-The tag **building** contains also information about the heat, cool and domestic hot water (DHW) tanks that are in between the energy conversion systems and the space heating, cooling and domestic hot water demands.
+The tag **building** contains also information about the heat, cool and domestic hot water (DHW) tanks that are in between the energy conversion systems and the space heating, cooling and domestic hot water demands. DHW means Daily Hot Water. 
 
 ### Example 
 
