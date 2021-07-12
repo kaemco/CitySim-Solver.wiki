@@ -101,11 +101,15 @@ The **NodePair**, **ThermalStationNodePair** and **SubstationNodePair** all have
 
 ### Example 
 
-` <NodePair id="13" z="1500"/>`<br>`
- <SubstationNodePair id="14" z="1500"/>`<br>`
-  <NodePair id="15" z="1500"/>`
+`<NodePair id="13" z="1500"/>`<br>`
+<SubstationNodePair id="14" z="1500"/>`<br>`
+<NodePair id="15" z="1500"/>`<br>`
+<ThermalStationNodePair id="17" z="1510"/>`
 
 The **PipePair** represents the two parallel pipes in the network. They need an attribute “id”, which is an integer unique to the whole **District**, not just the current DistrictEnergyCenter. A second attribute is “interPipeDistance” in meters, which is the distance between the central axes of the two parallel pipes. Attribute “length” in meters is the length of the pipes. Attribute “innerRadius” in meters is the radius inside which the fluid flows, so it doesn’t take into account the thickness of the metal pipe nor the insulator (note that this is the same radius for both pipes). Then there are attributes “node1” and “node2”, they contain the ids of the two node pairs that this PipePair connects. Note that they can connect two NodePairs or one NodePair to oneThermalStationNodePair, etc.
+
+# PipePair
+
 The PipePair contains two child elements, the SupplyPipe and the ReturnPipe, to offer the possibility to have different parameters. Each Pipe requires attribute “insulationThick” which is the insulation thickness in meters, the attribute “insulationkValue” which is the insulation thermal conductivity in W/(K*m) and the attribute “buriedDepth” which the depth below the surface of the pipe in meters.
 
 ### Example 
