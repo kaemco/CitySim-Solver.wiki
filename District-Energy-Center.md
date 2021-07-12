@@ -1,5 +1,6 @@
 # The District Energy Center 
 
+As its name suggests, the DEC is the link between the buildings and the energy part. 
 The tag **DistrictEnergyCenter** must have as attributes its unique “id” number, and parameters of its heat transfer fluid : the heat capacity “Cp” in J/(kg*K), its mass density “rho” in kg/m^3 and its dynamic viscosity “mu”. For now, one can choose the dynamic viscosity among either “0.0004” or “Vogel-Fulcher-Tammann” options, which correspond to a constant value of 0.0004 Pa*s and the Vogel-Fulcher-Tammann empirical formula for water which depends on temperature.
 
 ### Example 
@@ -22,7 +23,7 @@ The “seasonalStorageHeating” type can be used with prosumer substations and 
 
 ## Storage
 
-In each Tag **TermalStation** there is a Tag **Storage** has attribute “type”, with only one possibility implemented so far called “simple”. The “simple” type needs attributes “initialTemperature” which describes the storages’s temperature at the start of the simulation in degrees Celsuis and “heatCapacity” in J/kg.
+In each Tag **ThermalStation** there is a Tag **Storage** has attribute “type”, with only one possibility implemented so far called “simple”. The “simple” type needs attributes “initialTemperature” which describes the storages’s temperature at the start of the simulation in degrees Celsius and “heatCapacity” in J/kg.
 
 `<Storage type="simple" initialTemperature="30" heatCapacity="10000000000"/>`
 
@@ -72,12 +73,15 @@ The “affine” needs at least two of attributes “massFlow1”, “massFlow2�
 
 ## Boiler 
 
-We speak about Boiler in the Tag **Building** and more precisely in the Tag **HeatSoure**. [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building/_edit#heatsource)
+We speak about Boiler in the Tag **Building** and more precisely in the Tag **HeatSoure**. [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building/#boiler)
 ## Network 
 
 The **DistrictEnergyCenter** tag contains a child element **Network**. It needs the attribute “soilkValue” in W/(m*K) describing the thermal conductivity of the soil around the pipes. The Network contains many child elements to describe the pipeline graph structure called the “NodePair”s, “ThermalStationNodePair”s, “SubstationNodePair”s and “Pipepair”s.
 
-`<Network soilkValue=”0.5”> <ThermalStationNodePair id="0" z="503"/> <SubstationNodePair id="1" z="509"/> <NodePair id="3" z="504"/>`<br>`
+`<Network soilkValue=”0.5”>`<br>`
+ <ThermalStationNodePair id="0" z="503"/>`<br>`
+ <SubstationNodePair id="1" z="509"/> `<br>`
+<NodePair id="3" z="504"/>`<br>`
 <SubstationNodePair id="2" z="498"/>`<br>`
 <PipePair id="0" innerRadius="0.06" interPipeDistance="0.5" length="109" node1="0" node2="3"> `<br>`
 <SupplyPipe buriedDepth="1" insulationThick="0.1" insulationkValue="0.04"/> `<br>`
