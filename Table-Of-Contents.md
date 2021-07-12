@@ -10,7 +10,7 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 ![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/diagrams%20%20CitySim.png)
 
 
-* [Simulation](http://www.kaemco.ch/)
+* [Simulation](https://github.com/kaemco/CitySim-Solver/wiki/The-header)
 
 * [Climate](https://github.com/kaemco/CitySim-Solver/wiki/The-Climate-File)
 
@@ -34,7 +34,7 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 
 * [GroundSurface](https://github.com/kaemco/CitySim-Solver/wiki/The-district#groundsurface)
 
-* [Shading](https://github.com/kaemco/CitySim-Solver/wiki/The-district#groundsurface)
+* [Shading](https://github.com/kaemco/CitySim-Solver/wiki/The-district#shading-surface)
 
 
 
@@ -46,23 +46,17 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 
 * [Building](https://github.com/kaemco/CitySim-Solver/wiki/The-building#the-building)
 
-* [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
-
-* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#boiler)
-
 * [SubStation](https://github.com/kaemco/CitySim-Solver/wiki/The-building#substation)
 
+* [HeatSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatsource)
+
 * [CoolSource](https://github.com/kaemco/CitySim-Solver/wiki/The-building#coolsource)
-
-* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp)
-
-* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp-hp)
-
-* [ThermalZone]()
 
 * [Zones](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zone)
 
 * [HeatTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
+
+* [DHWTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
 
 * [CoolTank](https://github.com/kaemco/CitySim-Solver/wiki/The-building#example-1)
 
@@ -77,6 +71,14 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 * [Shading](https://github.com/kaemco/CitySim-Solver/wiki/The-building#shading)
 
 * [ZoneSurface](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zonesurface)
+
+* [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building#boiler)
+
+* [HeatPump](https://github.com/kaemco/CitySim-Solver/wiki/The-building#heatpump)
+
+* [CHP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp)
+
+* [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp-hp)
 
 
 
@@ -99,12 +101,12 @@ There is 3 diagrams with a main Tag in the centre and all related branches. To h
 
 * [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/DIstrict-Energy-Center#boiler)
 
-* [NoodPair](https://github.com/kaemco/CitySim-Solver/wiki/DIstrict-Energy-Center#network)
+* [NoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#nodepair)
 
-* [ThermalStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/DIstrict-Energy-Center#network)
+* [ThermalStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#nodepair)
 
-* [SubStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/DIstrict-Energy-Center#network)
+* [SubStationNoodPair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#nodepair)
 
-* [PipePair](https://github.com/kaemco/CitySim-Solver/wiki/DIstrict-Energy-Center#network)
+* [PipePair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#pipepair)
 
 
