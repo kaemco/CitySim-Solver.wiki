@@ -35,10 +35,11 @@ In each Tag **ThermalStation** there is a Tag **Storage** has attribute “type�
 All thermal stations need child elements “Pump”, “TemperatureSetpoint”, “PressureSetpoint” and an energy conversion unit.
 
 ```XML
-<ThermalStation type="simple" beginDay="1" endDay="365" linkedNodeId="0"> <Pump ... />`<br>`
-<TemperatureSetpoint ... /> `<br>`
-<PressureSetpoint ... />`<br>`
-<Boiler Pmax="200000" eta_th="0.95"/>`<br>`
+<ThermalStation type="simple" beginDay="1" endDay="365" linkedNodeId="0"> 
+<Pump ... />
+<TemperatureSetpoint ... /> 
+<PressureSetpoint ... />
+<Boiler Pmax="200000" eta_th="0.95"/>
 </ThermalStation>
 ```
 
@@ -107,7 +108,8 @@ The **DistrictEnergyCenter** tag contains a child element **Network**. It needs 
 <ReturnPipe buriedDepth="1" insulationThick="0.1" insulationkValue="0.04"/> 
 </PipePair>
 <PipePair id="2" innerRadius="0.05" interPipeDistance="0.5" length="63" node1="3" node2="2"> 
-<SupplyPipe buriedDepth="1" insulationThick="0.1" insulationkValue="0.04"/> <ReturnPipe buriedDepth="1" insulationThick="0.1" insulationkValue="0.04"/>
+<SupplyPipe buriedDepth="1" insulationThick="0.1" insulationkValue="0.04"/>
+ <ReturnPipe buriedDepth="1" insulationThick="0.1" insulationkValue="0.04"/>
 </PipePair> 
 </Network>
 ```
