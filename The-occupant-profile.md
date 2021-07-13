@@ -66,22 +66,22 @@ In each Tag **District** there are as many Tags **ActivityType** as necessary fo
 ### Example 
 
 ```XML
-<ActivityType id="1" name="Sample Activity">`<br>`
+<ActivityType id="1" name="Sample Activity">
 <Activity name="activity 1" p1="0.1" p2="0.1" p3="0.2" p4="0.2" 
 p5="0.3" p6="0.3" p7="0.4" p8="0.5" p9="0.6" p10="0.6"
 p11="0.8" p12="0.6" p13="0.1" p14="0.1" p15="0.2" p16="0.2" 
 p17="0.3" p18="0.3" p19="0.4" p20="0.5" p21="0.6"
-p22="0.6" p23="0.8" p24="0.6" deviceType="1"/>`<br>`
+p22="0.6" p23="0.8" p24="0.6" deviceType="1"/>
 <Activity name="activity 2" p1="0.5" p2="0.3" p3="0.3" p4="0.4"
  p5="0.4" p6="0.2" p7="0.2" p8="0.2" p9="0.3" p10="0.3"
 p11="0.1" p12="0.3" p13="0.5" p14="0.3" p15="0.3" p16="0.4" 
 p17="0.4" p18="0.2" p19="0.2" p20="0.2" p21="0.3"
-p22="0.3" p23="0.1" p24="0.3" deviceType="1"/>`<br>`
+p22="0.3" p23="0.1" p24="0.3" deviceType="1"/>
 <Activity name="activity 3" p1="0.4" p2="0.6" p3="0.5" p4="0.4" 
 p5="0.3" p6="0.5" p7="0.4" p8="0.3" p9="0.1" p10="0.1"
 p11="0.1" p12="0.1" p13="0.4" p14="0.6" p15="0.5" p16="0.4" 
 p17="0.3" p18="0.5" p19="0.4" p20="0.3" p21="0.1"
-p22="0.1" p23="0.1" p24="0.1" deviceType="2"/> `<br>`
+p22="0.1" p23="0.1" p24="0.1" deviceType="2"/> 
 </ActivityType>
 ```
 
@@ -150,13 +150,13 @@ In each Tag **District** there are as many Tags **DeviceType** as necessary for 
 ### Example 
 
 ```XML
-<DeviceType id="1" name="sample device">`<br>`
+<DeviceType id="1" name="sample device">
 <Device name="device 1" avgPower="400" convectiveFraction="0.8" radiativeFraction="0.1" p1="0.1" p2="0.3" p3="0.05"
 p4="0.04" p5="0.03" p6="0.05" p7="0.8" p8="0.13" p9="0.6" p10="0.15" p11="0.18" p12="0.15" p13="0.54" p14="0.66"
-p15="0.35" p16="0.54" p17="0.73" p18="0.75" p19="0.44" p20="0.53" p21="0.61" p22="0.51" p23="0.12" p24="0.11"/> `<br>`
+p15="0.35" p16="0.54" p17="0.73" p18="0.75" p19="0.44" p20="0.53" p21="0.61" p22="0.51" p23="0.12" p24="0.11"/> 
 <Device name="device 2" avgPower ="550" p1="0.12" p2="0.6" p3="0.15" p4="0.04" p5="0.13" p6="0.25" p7="0.64" p8="0.73"
 p9="0.31" p10="0.41" p11="0.21" p12="0.15" p13="0.34" p14="0.16" p15="0.15" p16="0.14" p17="0.23" p18="0.15"
-p19="0.14" p20="0.13" p21="0.11" p22="0.11" p23="0.11" p24="0.11"/> `<br>`
+p19="0.14" p20="0.13" p21="0.11" p22="0.11" p23="0.11" p24="0.11"/>
 </DeviceType>
 ```
 
