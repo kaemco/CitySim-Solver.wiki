@@ -3,9 +3,9 @@ Each XML file starts with a header that contains a Tag **CitySim** followed by a
 
 ### Example
 ```XML
-<?xml version="1.0" encoding="ISO-8859-1"?>`<br>`
-<CitySim>`<br>`
-<Simulation beginMonth="1" endMonth="12" beginDay="1" endDay="31" sprngSeed=”1”/>`<br>`
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<CitySim>
+<Simulation beginMonth="1" endMonth="12" beginDay="1" endDay="31" sprngSeed=”1”/>
  <Climate location="./climateFiles/Basel.cli"/>
 ```
 
