@@ -5,7 +5,8 @@ The Tag **Building** starts with an identification string, an internal air volum
 
 ###  Example
 ```XML
-<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">
+<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2”
+ BlindsIrradianceCutOff=”100” Simulate="true">
 ```
 
 It defines the building identified with the string "buil34", an infiltration rate of 0.4 volume per hour, a minimum set point temperature of 21°C, a maximum set point temperature of 26°C, an irradiance cut-off for the automatic blinds to 100 W/m2 with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
@@ -14,8 +15,10 @@ The tag **building** contains also information about the heat, cool and domestic
 
 ### Example 
 ```XML
-<HeatTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="30.0" Tmax="35.0" Tcritical="90.0"/> 
-<DHWTank V="0.2" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="50.0" Tmax="70.0" Tcritical="90.0" Tinlet="5.0" />
+<HeatTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="30.0" 
+Tmax="35.0" Tcritical="90.0"/> 
+<DHWTank V="0.2" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="50.0"
+ Tmax="70.0" Tcritical="90.0" Tinlet="5.0" />
 <CoolTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="5.0" Tmax="20.0"/>
 ```
 
@@ -26,12 +29,14 @@ They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat
 ###  Example for District begin 
 
 ```XML
-<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21" Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
+<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21"
+ Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
 <HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>
 <DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>
 <CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>
 <HeatSource beginDay="288" endDay="135">
-<Substation linkedNodeId="12" designThermalPower="39362.66666666666" designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>
+<Substation linkedNodeId="12" designThermalPower="39362.66666666666" 
+designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>
 </HeatSource>
 </Building>
 ```
@@ -52,7 +57,8 @@ A special feature of the HeatSource is the prosumer. The “prosumer” type rep
 
 ```XML
 <HeatSource beginDay="258" endDay="135">
-<Substation type="prosumer" kvMaxFlowControlValve="1000" designEpsilon="0.6" designTempDifference="40"
+<Substation type="prosumer" kvMaxFlowControlValve="1000" designEpsilon="0.6" 
+designTempDifference="40"
 designThermalPower="15000" linkedNodeId="2">
 <TemperatureSetpoint type="constant" targetSupplyTemp="70"/>
 <PressureSetpoint type="constant" targetPressureDiff="200000"/>
@@ -81,7 +87,8 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 
 ```XML
 <HeatSource>`<br>`
-<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" 
+position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
 </HeatSource>
 ```
 
@@ -112,7 +119,8 @@ In the Tag **HeatSource** there could be a **CHP-HP** which represents a heatpum
 ```XML
 <HeatSource>
 <CHP-HP Pmax="1000" eta_th="0.6" eta_el="0.4" minPartLoadCoeff="0.2">
-<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" 
+position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
 </CHP-HP>
 </HeatSource>
 ```
@@ -128,7 +136,8 @@ number between zero and one, describing the performance to exchange heat (linked
 
 ```XML
 <CoolSource beginDay="136" endDay="257">
-<Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
+<Substation type="simple" designEpsilon="0.8" designTempDifference="10" 
+designThermalPower="8000"
 linkedNodeId="39"/>
  </CoolSource>
 ```
@@ -139,7 +148,10 @@ In Tag **HeatSource** there may be a **SubstationHP** which means that the subst
 
 ```XML
 <HeatSource beginDay="258" endDay="135">
-<SubstationHP linkedNodeId="7" designThermalPower="360000" designTempDifference="5" designEpsilon="0.6" type="simple" Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" position="vertical" depth="5" z1="10" alpha="0.07"/>
+<SubstationHP linkedNodeId="7" designThermalPower="360000" 
+designTempDifference="5" designEpsilon="0.6" type="simple" 
+Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" 
+position="vertical" depth="5" z1="10" alpha="0.07"/>
 </HeatSource>
 ```
 
@@ -205,7 +217,8 @@ In each Tag **Zone** there are as many Tags **Walls** as necessary to describe t
 ### Example 
 
 ```XML
-<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
+<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" 
+GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
 <V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
 <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
 <V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/> 
@@ -218,8 +231,10 @@ It defines a wall with 4 vertices, of type 7, with all other parameters easily r
 ### Example 
 
 ```XML
-<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
-<PV pvRatio="0.5" Pmp="120" Ac="1.07" Tref="25" Tcnoct="47" muVoc="-0.08" Vmp="16.8"/>
+<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" 
+GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
+<PV pvRatio="0.5" Pmp="120" Ac="1.07" Tref="25" Tcnoct="47" 
+muVoc="-0.08" Vmp="16.8"/>
 <ST stRatio="0.1" eta0="0.778" a1="3.59" a2="0.0096"/>
 <V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
  <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
@@ -236,7 +251,8 @@ Note: by default when no openableRatio is given for the glazings, its value is a
 In each Tag **Zone** there are as many Tags **Roofs** as necessary to describe the building's roof. The roofs are a simplified version of the walls, they can be defined by roof type (for which the U-value will be calculated by the solver) or attributed directly with a roof U-value within a Composite.
 
 ```XML
-<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
+<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" 
+GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
 <V0 x="156.28604298012556" y="-87.43429282902677" z="20.0"/>
 <V1 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>
 <V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>
@@ -249,8 +265,11 @@ It defines a roof with 4 vertices and a composite of type 9, with all other para
 ### Example 
 
 ```XML
-<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
-<MicroWindTurbine cutInSpeed="3" ratedSpeed="14" cutOutSpeed="16" c1="28.98" c2="-66.63" c3="180.8" airDensity="1.2" Height="2" Gamma="0.25" Alpha="0.67"/>`<br>`
+<Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" 
+GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">
+<MicroWindTurbine cutInSpeed="3" ratedSpeed="14" cutOutSpeed="16" 
+c1="28.98" c2="-66.63" c3="180.8" airDensity="1.2" Height="2" Gamma="0.25" 
+Alpha="0.67"/>
 <V0 x="156.28604298012556" y="-87.43429282902677" z="20.0"/>
  <V1 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>
 <V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>
