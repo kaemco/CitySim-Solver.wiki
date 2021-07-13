@@ -5,7 +5,7 @@
 
 # Introduction CitySim
 
-* [Introduction](https://github.com/kaemco/CitySim-Solver/wiki/Introduction-CitySim)
+* [Introduction](https://github.com/kaemco/CitySim-Solver/wiki/Introduction)
 
 * [The header](https://github.com/kaemco/CitySim-Solver/wiki/The-header)
 
