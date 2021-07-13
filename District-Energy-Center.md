@@ -11,7 +11,7 @@ The tag **DistrictEnergyCenter** must have as attributes its unique “id” num
 
 It defines a district energy center with an id of 8 and a heat-transfer fluid of 4180 J/(kg*K), 990 kg/m^3 and a dynamic viscosity following the Vogel-Fulcher-Tammann empirical formula for water.
 
-## TermalStation
+## ThermalStation
 
 Each DistrictEnergyCenter must have one or more thermal stations. They are defined with the tag ThermalStation which are child elements of the DistrictEnergyCenter. The first two attributes of a ThermalStation are “beginDay” and “endDay” which define when the energy conversion unit is turned on. For example beginDay=”2” and endDay=”364” means the energy conversion unit is turned on from Jan 2nd to Dec 30th. Then attribute “linkedNodeId” contains the id of the ThermalStationNodePair that it is connected to. Finally attribute “type” has possibilities “simple” and “seasonalStorageHeating”. The “simple” type can only produce heat or cold.
 
