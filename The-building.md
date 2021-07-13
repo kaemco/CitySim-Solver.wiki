@@ -103,11 +103,11 @@ The HeatSource tag can also take CHP as a source which represents the combined H
 
 ```XML
 <HeatSource beginDay="288" endDay="135">
-<CHP Pmax="500000" eta_th="0.35" eta_el="0.60" minPastLoadcoeff="0.2"/>
+<CHP Pmax="5000" eta_th="0.35" eta_el="0.60" minPartLoadCoeff="0.2"/>
 </HeatSource>
 ```
 
-It defines a cogeneration system (heat and power) with a maximum thermal power of 1000 W, a thermal efficiency of 0.6 and an electrical efficiency of 0.4, a minimum part load coefficient of 0.2 (under which the cogeneration device does not start).
+It defines a cogeneration system (heat and power) with a maximum thermal power of 5000 W, a thermal efficiency of 0.35 and an electrical efficiency of 0.6, a minimum part load coefficient of 0.2 (under which the cogeneration device does not start).
 
 
 ## CHP-HP 
