@@ -30,7 +30,7 @@ They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat
 
 ```XML
 <Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21"
- Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">`<br>`
+ Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">
 <HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>
 <DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>
 <CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>
@@ -72,8 +72,8 @@ designThermalPower="15000" linkedNodeId="2">
 **HeatSource** Tag can also take a **Boiler** like this example : 
 
 ```XML
-<HeatSource beginDay="288" endDay="135">`<br>`
-<Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>`<br>`
+<HeatSource beginDay="288" endDay="135">
+<Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>
 </HeatSource>
 ```
 
@@ -86,9 +86,9 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 ## HeatPump
 
 ```XML
-<HeatSource>`<br>`
+<HeatSource>
 <HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" 
-position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>`<br>`
+position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
 </HeatSource>
 ```
 
@@ -139,7 +139,7 @@ number between zero and one, describing the performance to exchange heat (linked
 <Substation type="simple" designEpsilon="0.8" designTempDifference="10" 
 designThermalPower="8000"
 linkedNodeId="39"/>
- </CoolSource>
+</CoolSource>
 ```
 
 ## SubstationHP
