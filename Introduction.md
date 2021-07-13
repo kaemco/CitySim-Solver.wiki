@@ -9,16 +9,16 @@ The purpose of this wiki is to help you in the creation of your XML code. Each p
 
 Click here to download [CitySim](http://www.kaemco.ch/download.php)
 
-# How does XML code CitySim work ? 
-
-The organization chart on [this link](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents) will help you to understand what the XML code contains. 
 
 # General diagram
 
-![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/DIagrammeGeneral.png)
+Here is an outline of how the CitySim code works. In the main.cpp code there are different steps that are described. They will help you to better understand how the code works. The XML file will run in the main.cpp 
 
-* [XML](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents)
+![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/maincpp.png)
 
-* [Climate](https://github.com/kaemco/CitySim-Solver/wiki/The-Climate-File)
 
-* [CitySimSolver](http://www.kaemco.ch/)
+* You will find the information to build your XML code [here](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents)
+
+* 
+
+* 
