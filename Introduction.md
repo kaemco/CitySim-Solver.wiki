@@ -19,7 +19,7 @@ Click here to download [CitySim](http://www.kaemco.ch/download.php)
 
 Here is an outline of how the CitySim code works. In the main.cpp code there are different steps that are described. They will help you to better understand how the code works. The XML file will run in the main.cpp 
 
-![](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/maincpp.png)
+![](https://github.com/GuillaumeDeterville/WikiCS/blob/main/diagrams%20%20CitySim.png)
 
 
 * You will find the information to build your XML code [here](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents)
