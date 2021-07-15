@@ -81,6 +81,8 @@
 
 * [CHP-HP](https://github.com/kaemco/CitySim-Solver/wiki/The-building#chp-hp)
 
+* [Impose Heat Demand](https://github.com/kaemco/CitySim-Solver/wiki/The-building#impose-heat-demand)
+
 
 
 
