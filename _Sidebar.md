@@ -69,7 +69,7 @@
 
 * [Occupant](https://github.com/kaemco/CitySim-Solver/wiki/The-building#occupants)
 
-* [Shading](https://github.com/kaemco/CitySim-Solver/wiki/The-building#shading)
+* [Shading Surface](https://github.com/kaemco/CitySim-Solver/wiki/The-building#shading)
 
 * [ZoneSurface](https://github.com/kaemco/CitySim-Solver/wiki/The-building#zonesurface)
 
