@@ -24,6 +24,10 @@ Here is an outline of how the CitySim code works. In the main.cpp code there are
 
 * You will find the information to build your XML code [here](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents)
 
-* 
+* creation of empty stages to accommodate calculations 
 
-* 
+* an iteration to perform pre-calculations 
+
+* The simulation 
+
+* Storage of the results 
