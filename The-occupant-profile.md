@@ -153,14 +153,18 @@ In each Tag **District** there are as many Tags **DeviceType** as necessary for 
 <DeviceType id="1" name="sample device">
 <Device name="device 1" avgPower="400" convectiveFraction="0.8" radiativeFraction="0.1" p1="0.1" p2="0.3" p3="0.05"
 p4="0.04" p5="0.03" p6="0.05" p7="0.8" p8="0.13" p9="0.6" p10="0.15" p11="0.18" p12="0.15" p13="0.54" p14="0.66"
-p15="0.35" p16="0.54" p17="0.73" p18="0.75" p19="0.44" p20="0.53" p21="0.61" p22="0.51" p23="0.12" p24="0.11"/> 
-<Device name="device 2" avgPower ="550" p1="0.12" p2="0.6" p3="0.15" p4="0.04" p5="0.13" p6="0.25" p7="0.64" p8="0.73"
-p9="0.31" p10="0.41" p11="0.21" p12="0.15" p13="0.34" p14="0.16" p15="0.15" p16="0.14" p17="0.23" p18="0.15"
-p19="0.14" p20="0.13" p21="0.11" p22="0.11" p23="0.11" p24="0.11"/>
-</DeviceType>
+p15="0.35" p16="0.54" p17="0.73" p18="0.75" p19="0.44" p20="0.53" p21="0.61" p22="0.51" p23="0.12" p24="0.11"/>
+ </DeviceType>
+
+  <DeviceType id="2" name="Office">
+      <Device name="Office device" avgPower="130" convectiveFraction="0.8" radiativeFraction="0.1" p1="0.001" 
+ p2="0.001" p3="0.001" p4="0.001" p5="0.001" p6="0.001" p7="0.001" p8="0.2" p9="0.4" p10="0.6" p11="0.8" p12="0.8" 
+p13="0.4" p14="0.6" p15="0.8" p16="0.8" p17="0.4" p18="0.2" p19="0.001" p20="0.001" p21="0.001" p22="0.001" p23="0.001" 
+p24="0.001"/>
+    </DeviceType>
 ```
 
-It defines a device type referred by the id number 1 and contains two devices (“device 1” and “device 2”). For example, device name “device 1” have average power as 400 W, convective heat gain fraction of 0.8 (convective heat gain due to this device will be 0.8*400=320 W), radiative sensible heat gains fraction of 0.1 (the remainder of 0.1 is for mechanical work) and hourly usage probability. In case, average power is not known then use 50% of the rated power of the device. In case of lighting, rated power should be used.
+It defines a device type referred by the id number 1 and can contains only one **Device**. For example, device name “device 1” have average power as 400 W, convective heat gain fraction of 0.8 (convective heat gain due to this device will be 0.8*400=320 W), radiative sensible heat gains fraction of 0.1 (the remainder of 0.1 is for mechanical work) and hourly usage probability. In case, average power is not known then use 50% of the rated power of the device. In case of lighting, rated power should be used.
 
 It should be noted that all the probabilities are **mutually independent**, which means that a random number will be generated for all the devices for each time step, to select the total power and heat gains. For example, for the device “device 1” at time step 2, a random number will be generated and compared with 0.3 and if the number is less than or equal to 0.3 the device will be selected. This will be done for the entire device list in device type.
 Note: By default when the convective and radiative sensible heat gain fractions are not given, their values are assumed to be respectively 0.8 and 0.2.
