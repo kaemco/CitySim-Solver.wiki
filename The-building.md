@@ -166,13 +166,14 @@ In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolS
 ### Example 
 
 ```XML
-<CoolSource beginDay="136" endDay="257">
-<Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000"
-linkedNodeId="39"/
+CoolSource>
+<HeatPump Pmax="1.0E7" eta_tech="0.3" Ttarget="5.0" Tsource="ground" position="v ertical" depth="5.0" z1="10.0"
+alpha="0.07"/>
 </CoolSource>
+
 ```
 
-The input parameters for the CoolSource are the same as **HeatSource**. **HeatSource** and **CoolSource** are in fact the same sources but it is their parameters that will differentiate them.
+The input parameters for the CoolSource are the same as **HeatSource**. Ttarget is 5°C for CoolSource and 55°C for HeatSoure. 
 
 
 # Zone
