@@ -13,21 +13,29 @@ It defines a district energy center with an id of 8 and a heat-transfer fluid of
 
 ## Explication of the nodes
 
-It is very easy to get confused about which nodes to assign to which pipes. Here is an explanation so that you understand how to connect the pipes together. 
+It is very easy to get confused about which nodes to assign to which pipes. Here is an explanation so that you understand how to connect the PipePair together. 
 
 There are three kinds of nodes : 
 
-* classic node 
+* NodePair wich means classic node 
 
 * SubstationNodePair 
 
 * ThermalStationNodePair
 
-**When to use wich nodes ?** If in the Tag **Building** there is a tag **HeatSource** that contains a **Subtation** , the Substation must be link to a node. in the Direct Energy Center a SubstationNodePair is created. It represents the node of the Substation in the Building tag. Then this node can be connected to a pipe. The same goes for the ThermalStationNodePair. 
+**When to use wich nodes ?** If in the Tag **Building** there is a tag **HeatSource** that contains a **Subtation** or **SubstationHP**, the Substation must be link to a node. in the Direct Energy Center a SubstationNodePair is created. It represents the node of the Substation in the Building tag. Then this node can be connected to a pipe. The same goes for the ThermalStationNodePair. Be careful because each node have to have a different id. 
 
+### False example 
+
+```XML 
+<ThermalStationNodePair id="5" z="1510"/>
+<NodePair id="5" z="500.0"/>
+```
+
+It doesn't work because ThermalStationNodePair and NodePair have te same id. 
 ### Rules for connecting pipes
 
-The PipePair tag represents a pipe that is connected to two nodes. Some connections are impossible. A hose can be connected to :  
+The PipePair tag represents a pipe that is connected to two nodes. Some connections are impossible. PipePair can be connected to :  
 
 * two different NodePair 
 
