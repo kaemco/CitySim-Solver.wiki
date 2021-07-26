@@ -12,3 +12,32 @@ Exporting the results is the very last step in the process if we refer to the ge
 
 * **Output of the results**
 
+When the results are exported as a .TSV file, 21 files are created. Here is their description. 
+
+* _Area 
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
+
+* _
