@@ -11,6 +11,31 @@ The tag **DistrictEnergyCenter** must have as attributes its unique “id” num
 
 It defines a district energy center with an id of 8 and a heat-transfer fluid of 4180 J/(kg*K), 990 kg/m^3 and a dynamic viscosity following the Vogel-Fulcher-Tammann empirical formula for water.
 
+## Explication of the nodes
+
+It is very easy to get confused about which nodes to assign to which pipes. Here is an explanation so that you understand how to connect the pipes together. 
+
+There are three kinds of nodes : 
+
+* classic node 
+
+* SubstationNodePair 
+
+* ThermalStationNodePair
+
+**When to use wich nodes ?** If in the Tag **Building** there is a tag **HeatSource** that contains a **Subtation** , the Substation must be link to a node. in the Direct Energy Center a SubstationNodePair is created. It represents the node of the Substation in the Building tag. Then this node can be connected to a pipe. The same goes for the ThermalStationNodePair. 
+
+### Rules for connecting pipes
+
+The PipePair tag represents a pipe that is connected to two nodes. Some connections are impossible. A hose can be connected to :  
+
+* two different NodePair 
+
+* A NodePair and a SubstationNodePair 
+
+* A NodePair and a ThermalStationNodePair
+
+
 ## ThermalStation
 
 Each DistrictEnergyCenter must have one or more thermal stations. They are defined with the tag ThermalStation which are child elements of the DistrictEnergyCenter. The first two attributes of a ThermalStation are “beginDay” and “endDay” which define when the energy conversion unit is turned on. For example beginDay=”2” and endDay=”364” means the energy conversion unit is turned on from Jan 2nd to Dec 30th. Then attribute “linkedNodeId” contains the id of the ThermalStationNodePair that it is connected to. Finally attribute “type” has possibilities “simple” and “seasonalStorageHeating”. The “simple” type can only produce heat or cold.
