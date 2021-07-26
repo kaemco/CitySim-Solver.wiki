@@ -12,32 +12,34 @@ Exporting the results is the very last step in the process if we refer to the ge
 
 * **Output of the results**
 
-When the results are exported as a .TSV file, 21 files are created. Here is their description. 
+When the results are exported as a .TSV file, 15 files are created. Here is their description. 
 
-* _Area 
+* _Area contains each types of walls, floors and roofs in M2 
 
-* _
+* _ClimatData contains all the data in the .cli file, nothing was calculated by CitySim.  
 
-* _
+* _CM Empty 
 
-* _
+* _DL idk 
 
-* _
+* _ET empty 
 
-* _
+* _HC idk 
 
-* _
+* _Inertia contains all the results about Thermal inertia. 
 
-* _
+* _LW idk
 
-* _
+* _SW idk 
 
-* _
+* _SWv idk 
 
-* _
+* _TH contains all the results about energy of the Building every hour. 
 
-* _
+* _TS idk 
 
-* _
+* _VF contains informations about each surface composing Building. 
 
-* _
+* _YearlyResults
+
+* _YearlyResultsPerBuilding 
