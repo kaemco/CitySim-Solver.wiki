@@ -173,7 +173,7 @@ alpha="0.07"/>
 
 ```
 
-The input parameters for the CoolSource are the same as **HeatSource**. Ttarget is 5°C for CoolSource and 55°C for HeatSoure. 
+The input parameters for the CoolSource are the same as **HeatSource**. Ttarget is 5°C for CoolSource and 55°C for HeatSoure.  If in the CoolSource tag there is a Substation, the results will be the same as a Substation in the HeatSource tag. 
 
 
 # Zone
