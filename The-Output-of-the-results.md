@@ -34,7 +34,7 @@ When the results are exported as a .TSV file, 15 files are created. Here is thei
 
 * _SWv idk 
 
-* _TH contains all the results about energy of the Building every hour. 
+* _TH contains all the results about District Energy Center. 
 
 * _TS idk 
 
