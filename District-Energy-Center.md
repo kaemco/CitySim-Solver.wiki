@@ -17,13 +17,13 @@ It is very easy to get confused about which nodes to assign to which pipes. Here
 
 There are three kinds of nodes : 
 
-* NodePair wich means classic node 
+* NodePair 
 
 * SubstationNodePair 
 
 * ThermalStationNodePair
 
-**When to use wich nodes ?** If in the Tag **Building** there is a tag **HeatSource** that contains a **Subtation** or **SubstationHP**, the Substation must be link to a node. in the Direct Energy Center a SubstationNodePair is created. It represents the node of the Substation in the Building tag. Then this node can be connected to a pipe. The same goes for the ThermalStationNodePair. Be careful because each node have to have a different id. 
+**When to use wich nodes ?** If in the Tag **Building** there is a tag **HeatSource** that contains a **Subtation** or **SubstationHP**, the Substation must be link to a node. In the District Energy Center a SubstationNodePair is created. It represents the node of the Substation in the Building tag. Then this node can be connected to a pipe. In the District Energy Center when a ThermalStation is created, it must be connected to a ThermalStationNodePair which links to a PipePair. Be careful because each node have to have a different id. 
 
 ### False example 
 
@@ -33,7 +33,7 @@ There are three kinds of nodes :
 ```
 
 It doesn't work because ThermalStationNodePair and NodePair have te same id. 
-### Rules for connecting pipes
+### Rules for connecting pipe.
 
 The PipePair tag represents a pipe that is connected to two nodes. Some connections are impossible. PipePair can be connected to :  
 
