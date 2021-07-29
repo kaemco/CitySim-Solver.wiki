@@ -26,7 +26,7 @@ Tmax="35.0" Tcritical="90.0"/>
 
 They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat of 4180 J/(kg K), the thermal losses of the tank are of 20 W/K, the requested temperature range is between 20°C and 35°C and then 90°C as the critical temperature for the heat tank, 5°C and 20°C for the cool tank and the range is between 50°C and 70°C with a critical temperature of 90°C for the DHW tank and its inlet temperature of the water is given as 5°C.
 
-###  Example for District begin 
+###  Example for Building begin 
 
 ```XML
 <Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21"
