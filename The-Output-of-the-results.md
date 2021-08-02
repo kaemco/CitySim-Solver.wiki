@@ -14,32 +14,62 @@ Exporting the results is the very last step in the process if we refer to the ge
 
 When the results are exported as a .TSV file, 15 files are created. Here is their description. 
 
-* _Area contains each types of walls, floors and roofs in M2 
+##  _Area 
 
-* _ClimatData contains all the data in the .cli file, nothing was calculated by CitySim.  
+contains a summary by building of all areas by type and also shows the eco indicators. 
 
-* _CM Empty 
+##  _ClimatData 
 
-* _DL idk 
+contains all the data in the .cli file, nothing was calculated by CitySim.  
 
-* _ET empty 
+##  _CM Empty 
 
-* _HC idk 
+contains the calculations of the comfort indices MRT, ITS and Confa 
 
-* _Inertia contains all the results about Thermal inertia. 
+##  _DL 
 
-* _LW idk
+ contains the illuminance in the building, in lux, due to the window. near 1,5 meter and far about 5 meter
 
-* _SW idk 
+##  _ET  
 
-* _SWv idk 
+contains the evapotranspiration calculations. For example with trees it represents the water to be supplied to the trees. 
 
-* _TH contains all the results about District Energy Center. 
+##  _HC 
 
-* _TS idk 
+contains the convective heat transfer coefficient for each face. 
 
-* _VF contains informations about each surface composing Building. 
+##  _Inertia 
 
-* _YearlyResults
+contains the thermal inertia. This is calculated during the pre-simulation to give an initial temperature to the surfaces. 
 
-* _YearlyResultsPerBuilding 
+##  _LW 
+
+Contains infrared balance of long wave in Watt/m2. 
+
+##  _SW 
+
+Contains infrared balance of short wave in Watt/m2. 
+
+##  _SWv 
+
+illuminance visible to the naked eye in lux
+
+##  _TH 
+
+contains all the results about District Energy Center. 
+
+##  _TS 
+
+Surface temperature given in degrees celcius. and Ke which is the convective conductance watts/m2*K that represents the sum of the HC for the walls in a zone. Average convective transfer coefficient of walls ONLY. 
+
+##  _VF 
+
+contains Surface View Factor and Ground View Factor.  
+
+##  _YearlyResults
+
+Contains summary about the scene. 
+
+##  _YearlyResultsPerBuilding 
+
+Contains the summary about Heat demand and Cool demand for each Building. 
