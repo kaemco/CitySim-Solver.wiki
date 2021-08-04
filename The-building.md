@@ -187,14 +187,14 @@ Moreover, it contains the zone id, volume, the total losses due to linear and po
 <Zone id="1" Volume="1179.0686399999995" Psi="0.3" GroundFloor="false">
  <Occupants ...>
 <Walls ... >
-...`<br>`
+...
 < /Walls>
 <Roofs ... >
 ...
 </Roofs>
 <Floors ... >
 ...
-</Floors>`<br>`
+</Floors>
  <ZoneSurface ... >
  ... </ZoneSurface>
  </Zone>
@@ -253,7 +253,7 @@ In each Tag **Zone** there are as many Tags **Roofs** as necessary to describe t
 
 ```XML
 <Roof id="55" type="9" ShortWaveReflectance="0.2" GlazingRatio="0.0" 
-GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">`<br>`
+GlazingGValue="0.7" GlazingUValue="1.382436" OpenableRatio="0.5">
 <V0 x="156.28604298012556" y="-87.43429282902677" z="20.0"/>
 <V1 x="156.28604298012556" y="2.6159466366386184" z="20.0"/>
 <V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/>
