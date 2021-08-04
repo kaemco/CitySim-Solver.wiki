@@ -60,23 +60,47 @@ Contains all the results about District Energy Center. The TH-file is a interest
 
 * **#TimeStep** is every hour of the simulation. 
 
-* **DOC** 
+* **DEC:TotalThermalLose** is the total thermal lose [W]
 
-* **DOC** 
+* **DEC:ThermalstationNodePair1** provides information about ThermalStationNodePair id=1. 
 
-* **DOC** 
+* **DEC:SubstationNodePair1** provides information about SubstationNodePair id=1.  
 
-* **DOC** 
+* **DEC:NodePair1** provides information about NodePair id=1.  
 
-* **DOC** 
+* **DEC:PipePair1** provides information about PiePair id=1. PipePair resultat can be negative. Supply and Return MassFlow always have opposite signs. A PipePair1:ReturnThermalLoss result that is negative means that the return pipe id=1 is gaining energy.  
 
-* **DOC** 
+After the District Energy Center comes the results by building. **4(Swimming_Pool):48473294:Heating(Wh)** means that this is the building id=4, its name is Swimming_Pool, its key is 48473294 and the name of the result. For each Building who contains a key number there is : 
 
-* **DOC** 
+* **Ta** 
 
-* **DOC** 
+* **Heating** 
 
-* **DOC** 
+* **Cooling** 
+
+* **Qi** 
+
+* **Qs** 
+
+* **VdotVent** 
+
+ When it is marked 4(Piscine_patinoire):FuelConsumption(Mj) means that it is the building id=4, its name is Pisicine_patinoire and as there is no key it gives us information about the building in general. 
+
+* **HeatSotckTemperature** 
+
+* **ColdStockTemperature** 
+
+* **MachinePower** 
+
+* **FuelConsumption**
+
+* **ElectricConsumption** 
+
+* **SolarPvProduction** 
+
+* **SolarThermalProduction** 
+
+ 
 
 ##  _TS 
 
