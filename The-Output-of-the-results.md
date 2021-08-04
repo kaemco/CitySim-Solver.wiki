@@ -68,21 +68,21 @@ Contains all the results about District Energy Center. The TH-file is a interest
 
 * **DEC:NodePair1** provides information about NodePair id=1.  
 
-* **DEC:PipePair1** provides information about PiePair id=1. PipePair resultat can be negative. Supply and Return MassFlow always have opposite signs. A PipePair1:ReturnThermalLoss result that is negative means that the return pipe id=1 is gaining energy.  
+* **DEC:PipePair1** provides information about PiePair id=1. Supply and Return MassFlow always have opposite signs. A PipePair1:ReturnThermalLoss result that is negative means that the return pipe id=1 is gaining energy. 
 
 After the District Energy Center comes the results by building. **4(Swimming_Pool):48473294:Heating(Wh)** means that this is the building id=4, its name is Swimming_Pool, its key is 48473294 and the name of the result. For each Building who contains a key number there is : 
 
-* **Ta** 
+* **Ta** ambient temperature. 
 
-* **Heating** 
+* **Heating** heating demand of the building area. 
 
-* **Cooling** 
+* **Cooling** cooling demand of the building area. 
 
-* **Qi** 
+* **Qi** represents all energies outside the building. 
 
-* **Qs** 
+* **Qs**  energy transmitted by energy conversion unit.
 
-* **VdotVent** 
+* **VdotVent** is the air change [m3/h]. 
 
  When it is marked 4(Piscine_patinoire):FuelConsumption(Mj) means that it is the building id=4, its name is Pisicine_patinoire and as there is no key it gives us information about the building in general. 
 
