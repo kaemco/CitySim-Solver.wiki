@@ -22,7 +22,7 @@ contains a summary by building of all areas by type and also shows the eco indic
 
 contains all the data in the .cli file, nothing was calculated by CitySim.  
 
-##  _CM Empty 
+##  _CM 
 
 contains the calculations of the comfort indices MRT, ITS and Confa 
 
@@ -52,15 +52,35 @@ Contains infrared balance of short wave in Watt/m2.
 
 ##  _SWv 
 
-illuminance visible to the naked eye in lux
+Illuminance visible to the naked eye in [lux]. 
 
 ##  _TH 
 
-contains all the results about District Energy Center. 
+Contains all the results about District Energy Center. The TH-file is a interesting file that contains a lot of information. 
+
+* **#TimeStep** is every hour of the simulation. 
+
+* **DOC** 
+
+* **DOC** 
+
+* **DOC** 
+
+* **DOC** 
+
+* **DOC** 
+
+* **DOC** 
+
+* **DOC** 
+
+* **DOC** 
+
+* **DOC** 
 
 ##  _TS 
 
-Surface temperature given in degrees celcius. and Ke which is the convective conductance watts/m2*K that represents the sum of the HC for the walls in a zone. Average convective transfer coefficient of walls ONLY. 
+Surface temperature given in degrees celcius. and Ke which is the convective conductance in watts/m2*K that represents the sum of the HC for the walls in a zone. Average convective transfer coefficient of walls ONLY. 
 
 ##  _VF 
 
