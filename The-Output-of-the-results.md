@@ -16,31 +16,31 @@ When the results are exported as a .TSV file, 15 files are created. Here is thei
 
 ##  _Area 
 
-contains a summary by building of all areas by type and also shows the eco indicators. 
+Contains a summary by building of all areas by type and also shows the eco indicators. 
 
 ##  _ClimatData 
 
-contains all the data in the .cli file, nothing was calculated by CitySim.  
+Contains all the data in the .cli file, nothing was calculated by CitySim.  
 
 ##  _CM 
 
-contains the calculations of the comfort indices MRT, ITS and Confa 
+Contains the calculations of the comfort indices MRT, ITS and Confa 
 
 ##  _DL 
 
- contains the illuminance in the building, in lux, due to the window. near 1,5 meter and far about 5 meter
+Contains the illuminance in the building in [lux] due to the window. Near 1,5 meter and far about 5 meter
 
 ##  _ET  
 
-contains the evapotranspiration calculations. For example with trees it represents the water to be supplied to the trees. 
+Contains the evapotranspiration calculations. For example with trees it represents the water to be supplied to the trees. 
 
 ##  _HC 
 
-contains the convective heat transfer coefficient for each face. 
+Contains the convective heat transfer coefficient for each face. 
 
 ##  _Inertia 
 
-contains the thermal inertia. This is calculated during the pre-simulation to give an initial temperature to the surfaces. 
+Contains the thermal inertia. This is calculated during the pre-simulation to give an initial temperature to the surfaces. 
 
 ##  _LW 
 
@@ -104,11 +104,11 @@ After the District Energy Center comes the results by building. **4(Swimming_Poo
 
 ##  _TS 
 
-Surface temperature given in degrees celcius. and Ke which is the convective conductance in watts/m2*K that represents the sum of the HC for the walls in a zone. Average convective transfer coefficient of walls ONLY. 
+Surface temperature given in [C°]. Ke which is the convective conductance in [watts/m2*K] that represents the sum of the HC for the walls in a zone. Tos is average convective transfer coefficient [Â°C] of walls ONLY. 
 
 ##  _VF 
 
-contains Surface View Factor and Ground View Factor.  
+contains Surface View Factor and Ground View Factor dimensionless.   
 
 ##  _YearlyResults
 
@@ -116,4 +116,4 @@ Contains summary about the scene.
 
 ##  _YearlyResultsPerBuilding 
 
-Contains the summary about Heat demand and Cool demand for each Building. 
+Contains the summary about HeatDemand and CoolDemand for each Building. 
