@@ -10,7 +10,7 @@ The purpose of this wiki is to help you in the creation of your XML code. Each p
 If any information seems to be incorrect or you wish to add documentation please feel free to edit this wiki.
 
 
-## Where download CitySim ? 
+## Where to download CitySim ? 
 
 Click here to download [CitySim](http://www.kaemco.ch/download.php)
 
