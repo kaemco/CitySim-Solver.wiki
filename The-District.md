@@ -57,7 +57,7 @@ It defines a composite referred by the id number 7 which contains 5 layers and c
 
 It defines a composite referred by the id number 8 which contains 4 layers (asphalt, sand, gravel, molasse) that can be used for a Ground.
 
-Finally, a composite for a Roof or Ground (what about wall and floor??) can be simplified by giving only the corresponding U-value. The U-value includes all the parameters of a layer. The following example illustrates this last element:
+Finally, a composite for a Roof or Ground can be simplified by giving only the corresponding U-value. The U-value includes all the parameters of a layer. The following example illustrates this last element:
 ```XML
 <Composite id="9" Uvalue=”0.2” name="Minergie">
 ```
