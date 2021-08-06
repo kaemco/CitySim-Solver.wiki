@@ -1,4 +1,4 @@
- ![Citysim logo](https://github.com/GuillaumeDeterville/monsiteweb/blob/main/logo%20citysim.png).
+ ![Citysim logo](https://github.com/GuillaumeDeterville/WikiCS/blob/main/logo_citysim-removebg-preview.png).
 
 
 # Introduction
