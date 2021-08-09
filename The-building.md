@@ -5,8 +5,8 @@ The Tag **Building** starts with an identification string, an internal air volum
 
 ###  Example
 ```XML
-<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2”
- BlindsIrradianceCutOff=”100” Simulate="true">
+
+<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">
 ```
 
 It defines the building identified with the string "buil34", an infiltration rate of 0.4 volume per hour, a minimum set point temperature of 21°C, a maximum set point temperature of 26°C, an irradiance cut-off for the automatic blinds to 100 W/m2 with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
