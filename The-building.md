@@ -179,12 +179,12 @@ The input parameters for the CoolSource are the same as **HeatSource**. Ttarget 
 # Zone
 
 In each Tag **Building** there are as many Tags **Zones** as necessary to describe the building. Each **Zone** corresponds to a thermal zone and contains Walls, Roofs, Floors, Surfaces and ZoneSurfaces.
-Moreover, it contains the zone id, volume, the total losses due to linear and ponctual thermal bridges and if the zone is situated on the ground floor. 
+Moreover, it contains the zone id, volume, the total losses due to linear and ponctual thermal bridges and if the zone is situated on the ground floor.  Ninf represents for each Zone a infiltration rate. 
 
 ### Example 
 
 ```XML
-<Zone id="1" Volume="1179.0686399999995" Psi="0.3" GroundFloor="false">
+<Zone id="1" Volume="1179.0686399999995" Psi="0.3" GroundFloor="false" Ninf="0.7">
  <Occupants ...>
 <Walls ... >
 ...
@@ -205,15 +205,16 @@ It defines a zone with an id of 1, a volume of about 1179 m3, total losses due t
 ## Occupants
 
 In each Tag **Zone** there is Tag **Occupants**, which is necessary to describe occupant profile. Each occupant contains number of occupants, reference to the type of yearly occupant profile, simulation type (deterministic or stochastic) and activity type. Moreover, number of occupants can also be defined as occupants per unit area depending on the type of building (hotel, residential, mall etc).
-
-`<Occupants n="10.0" type="1" stochastic="true" activityType="1" DHWType="1"/>`
+```XML
+<Occupants n="10.0" type="1" stochastic="true" activityType="1" DHWType="1"/>
+```
 
 It defines number of occupants as 10, yearly occupant profile type is 1 and stochastic is true which corresponds to stochastic simulation, activity type is 1 and finally DHWType is 1.
 Note: by default when stochastic is not given for the simulation, it will be assumed as false. Hence, a deterministic simulation will be performed.
 
 ## Walls 
 
-In each Tag **Zone** there are as many Tags **Walls** as necessary to describe the building. Each wall contains a reference to the wall type that contains its physical information for a simulation with thermal inertia, or just a U-value for a simplier approximation. The information is completed by the short wave reflectance of the wall, its glazing ratio, the glazing's G-value, U-value and openable ratio. Moreover, it contains the vertices of the wall. 
+In each Tag **Zone** there are as many Tags **Walls** as necessary to describe the building. Each wall contains a reference to the wall type that contains its physical information for a simulation with thermal inertia, or just a U-value for a simplier approximation. The information is completed by the short wave reflectance of the wall, its glazing ratio, the glazing's g-value, U-value and openable ratio. Moreover, it contains the vertices of the wall. 
 
 ### Example 
 
