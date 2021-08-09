@@ -219,7 +219,7 @@ In each Tag **Zone** there are as many Tags **Walls** as necessary to describe t
 
 ```XML
 <Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" 
-GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
+GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5" LongWaveEmissivity="0.5" >
 <V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
 <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
 <V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/> 
@@ -227,7 +227,7 @@ GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5">
  </Wall>
 ```
 
-It defines a wall with 4 vertices, of type 7, with all other parameters easily readable in the XML format. The walls can be fitted with photo-voltaic panels and/or solar heaters, and for that the Wall tag can be completed with details about the panel(s).
+It defines a wall with 4 vertices, of type 7, with all other parameters easily readable in the XML format. if you do not set LongWaveEmissivity its default value is 0.9.  The walls can be fitted with photo-voltaic panels and/or solar heaters, and for that the Wall tag can be completed with details about the panel(s).
 
 ### Example 
 
