@@ -301,9 +301,9 @@ In each Tag **Zone** there are as many Tags **Floors** as necessary to describe 
 ## ZoneSurface
 
 In each Tag **Zone** there are as many Tags **ZoneSurface** as necessary to describe the surfaces that interconnect the thermal zones. They need as primary information the Area of the surface, if the surface is vertical or not, the wall type and the id of the zone it is connected to.
-
-`<ZoneSurface Area="15" type="9" Vertical="true" LinkZone="2"/>`
-
+```XML
+<ZoneSurface Area="15" type="9" Vertical="true" LinkZone="2"/>
+```
 It refers to a vertical wall type number 9 of area 15m2 in contact with zone 2 
 
 ## Shading 
