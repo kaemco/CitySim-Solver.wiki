@@ -7,7 +7,7 @@ The table of contents is the reference for this wiki. Here you can find the tabl
 There is 3 diagrams with a main Tag in the centre and all related branches. To have the information about any Tag please click on the next link : 
 
 ##  CitySim XML guide 
-![](https://github.com/GuillaumeDeterville/WikiCS/blob/main/Ultime.png)
+![](https://github.com/GuillaumeDeterville/WikiCS/blob/main/Zut.png)
 
 
 * [Simulation](https://github.com/kaemco/CitySim-Solver/wiki/The-header)
