@@ -323,7 +323,7 @@ To introduce this type of element, they must be added as a follow-up:
 Sometimes, ones has to be careful, if the surface has to generate shadow in two direction, the same element must appear two times. In both, there is the same vertices but in two opposite direction (v0-v1-v2-v3; v3-v2-v1-v0).
 
 
-# Impose Head Demand
+# Imposed Head Demand
 It is possible that you will be required to submit an energy demand per building. In this case you will have to provide CitySim with the necessary energy in Watts for each hour. 
 
 ### Example 
