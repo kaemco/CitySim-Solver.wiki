@@ -29,7 +29,7 @@
 
 * [DeviceType](https://github.com/kaemco/CitySim-Solver/wiki/The-occupant-Profile#device-types)
 
-* [Composite](https://github.com/kaemco/CitySim-Solver/wiki/The-district#wall-roof-and-ground-types)
+* [Composite](https://github.com/kaemco/CitySim-Solver/wiki/The-district#composite)
 
 * [FarFieldObstruction](https://github.com/kaemco/CitySim-Solver/wiki/The-district#far-field-obstruction-profile)
 
