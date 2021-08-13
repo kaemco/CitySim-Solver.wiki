@@ -3,7 +3,7 @@
 
 # Introduction
 
-The purpose of this wiki is to help you in the creation of your XML code. Each page of this wiki explains a piece of XML code needed for CitySim. Each page will be accompanied by a sample XML code directly from the XML code of some city in Switzerland. Below there is a section to understand how CitySim works. If you don't know how to use CitySim Pro there are videos that explain how the CitySim Pro interface works [Click Here](http://www.kaemco.ch/)
+The purpose of this wiki is to help you in the creation of your XML code. Each page of this wiki explains a piece of XML code needed for CitySim. Each page will be accompanied by a sample XML code directly from the XML code of some city in Switzerland. Below there is a section to understand how CitySim Solver works. If you don't know how to use CitySim Pro there are videos that explain how the CitySim Pro interface works [Click Here](http://www.kaemco.ch/)
 
 
 ***
