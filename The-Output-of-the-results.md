@@ -24,38 +24,38 @@ Contains all the data in the .cli file, nothing was calculated by CitySim.
 
 ##  _CM 
 
-Contains the calculations of the comfort indices MRT, ITS and Confa 
+Contains the MRT and comfort indices ITS and Comfa*
 
 ##  _DL 
 
-Contains the illuminance in the building in [lux] due to the window. Near 1,5 meter and far about 5 meter
+Contains the illuminance in the building in [lux] due to the window. Near 1.5 meters and far about 4.5 meters
 
 ##  _ET  
 
-Contains the evapotranspiration calculations. For example with trees it represents the water to be supplied to the trees. 
+Contains the evapotranspiration results. It represents the water to be supplied to the green area.
 
 ##  _HC 
 
-Contains the convective heat transfer coefficient for each face. 
+Contains the convective heat transfer coefficients for the surfaces.
 
 ##  _Inertia 
 
-Contains the thermal inertia. This is calculated during the pre-simulation to give an initial temperature to the surfaces. 
+Contains the thermal inertia. This is calculated during the pre-simulation. 
 
 ##  _LW 
 
-Contains infrared balance of long wave in Watt/m2. 
+Contains the longwave (infrared) balance of the surfaces in W/m<sup>2</sup>.
 
 ##  _SW 
 
-Contains infrared balance of short wave in Watt/m2. 
+Contains the shortwave irradiance of the surfaces in W/m<sup>2</sup>.
 
 ##  _SWv 
 
-Illuminance visible to the naked eye in [lux]. 
+Contains the illuminance of the surfaces in lx.
 
 ##  _TH 
-Contains all the results about District Energy Center. The TH-file is a interesting file that contains a lot of information. 
+Contains all the results about District Energy Center. The TH-file is an interesting file that contains a lot of information. 
 
 * **timeStep** the results are provided on an hourly basis. 
 
@@ -90,16 +90,16 @@ After the District Energy Center comes the results by building. **4(Swimming_Poo
 
 ##  _TS 
 
-Surface temperature given in [C°]. Ke which is the convective conductance in [watts/m2*K] that represents the sum of the HC for the walls in a zone. Tos is average convective transfer coefficient [Â°C] of walls ONLY. 
+Contains the surface temperature given in celsius. Ke is the total convective heat transfert coefficient in watts/(m<sup>2</sup>K) that represents the sum of the coefficients for the walls in a zone.
 
 ##  _VF 
 
-contains Surface View Factor and Ground View Factor dimensionless.   
+Contains the Sky View Factor and Ground View Factor of the surfaces (-).
 
 ##  _YearlyResults
 
-Contains summary about the scene. 
+Contains the yearly summarised results about the scene. 
 
 ##  _YearlyResultsPerBuilding 
 
-Contains the summary about HeatDemand and CoolDemand for each Building. 
+Contains the yearly summarised results about the scene on a building basis.
