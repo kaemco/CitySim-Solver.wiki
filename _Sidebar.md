@@ -29,6 +29,8 @@
 
 * [DeviceType](https://github.com/kaemco/CitySim-Solver/wiki/Occupant-Profile#device-types)
 
+* [ActivityType](https://github.com/kaemco/CitySim-Solver/wiki/Occupant-Profile#activity-types)
+
 * [Composite](https://github.com/kaemco/CitySim-Solver/wiki/The-district#composite)
 
 * [FarFieldObstruction](https://github.com/kaemco/CitySim-Solver/wiki/The-district#far-field-obstruction-profile)
