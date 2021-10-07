@@ -3,19 +3,19 @@
 
 * [Table of contents](https://github.com/kaemco/CitySim-Solver/wiki/Table-Of-Contents)
 
-# Introduction CitySim
+# Introduction to CitySim
 
 * [Introduction](https://github.com/kaemco/CitySim-Solver/wiki/home)
 
-* [The header](https://github.com/kaemco/CitySim-Solver/wiki/The-header)
-
-* [Example](https://github.com/kaemco/CitySim-Solver/wiki/Example)
-
-#  District
-
-* [Simulation](https://github.com/kaemco/CitySim-Solver/wiki/The-header)
-
 * [Climate](https://github.com/kaemco/CitySim-Solver/wiki/The-Climate-File)
+
+# Input XML file
+
+* [Example Input XML](https://github.com/kaemco/CitySim-Solver/wiki/Example)
+
+* [Header](https://github.com/kaemco/CitySim-Solver/wiki/The-header)
+
+##  District
 
 * [District](https://github.com/kaemco/CitySim-Solver/wiki/The-district)
 
@@ -39,11 +39,7 @@
 
 * [Shading](https://github.com/kaemco/CitySim-Solver/wiki/The-district#shading-surface)
 
-
-
-
-# Building
-
+## Building
 
 * [Building](https://github.com/kaemco/CitySim-Solver/wiki/The-building#the-building)
 
@@ -83,12 +79,7 @@
 
 * [Impose Heat Demand](https://github.com/kaemco/CitySim-Solver/wiki/The-building#impose-heat-demand)
 
-
-
-
-# The District Energy Center
-
-
+## District Energy Center
 
 * [ThermalStation](https://github.com/kaemco/CitySim-Solver/wiki/DIstrict-Energy-Center#termalstation)
 
@@ -112,6 +103,6 @@
 
 * [PipePair](https://github.com/kaemco/CitySim-Solver/wiki/District-Energy-Center#pipepair)
 
-# The Output of the results 
+# Output of the results 
 
 * [Results](https://github.com/kaemco/CitySim-Solver/wiki/The-Output-of-the-results)
