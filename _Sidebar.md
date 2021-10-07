@@ -11,7 +11,7 @@
 
 * [Example](https://github.com/kaemco/CitySim-Solver/wiki/Example)
 
-#  CitySim 
+#  District
 
 * [Simulation](https://github.com/kaemco/CitySim-Solver/wiki/The-header)
 
@@ -19,15 +19,15 @@
 
 * [District](https://github.com/kaemco/CitySim-Solver/wiki/The-district)
 
-* [DHWYearProfile](https://github.com/kaemco/CitySim-Solver/wiki/The-occupant-Profile#dhw-profile)
+* [DHWYearProfile](https://github.com/kaemco/CitySim-Solver/wiki/Occupant-Profile#dhw-profile)
 
-* [DHWDayProfile](https://github.com/kaemco/CitySim-Solver/wiki/The-occupant-Profile#dhw-profile)
+* [DHWDayProfile](https://github.com/kaemco/CitySim-Solver/wiki/Occupant-Profile#dhw-profile)
 
-* [OccupancyYearProfile](https://github.com/kaemco/CitySim-Solver/wiki/The-occupant-Profile#the-occupant-profile)
+* [OccupancyYearProfile](https://github.com/kaemco/CitySim-Solver/wiki/Occupant-Profile#the-occupant-profile)
 
-* [OccupancyDayProfile](https://github.com/kaemco/CitySim-Solver/wiki/The-occupant-Profile#the-occupant-profile)
+* [OccupancyDayProfile](https://github.com/kaemco/CitySim-Solver/wiki/Occupant-Profile#the-occupant-profile)
 
-* [DeviceType](https://github.com/kaemco/CitySim-Solver/wiki/The-occupant-Profile#device-types)
+* [DeviceType](https://github.com/kaemco/CitySim-Solver/wiki/Occupant-Profile#device-types)
 
 * [Composite](https://github.com/kaemco/CitySim-Solver/wiki/The-district#composite)
 
