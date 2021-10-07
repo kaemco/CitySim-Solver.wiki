@@ -1,4 +1,4 @@
-# The occupant profile
+# Occupant profile
 
 In this section you will find everything related to human activity in buildings. 
 In each Tag **District** there are as many Tags **Occupant profile** as necessary for the simulation. It represents the human activity per day (how many people are in the building per day). Each occupant profile type contains daily occupancy profile and yearly profile.
@@ -57,6 +57,32 @@ d359="1" d360="1" d361="1" d362="1" d363="1" d364="1" d365="1"/>
 ```
 
 It defines yearly occupancy profile identified with id number 1 and di represents the daily profile associated with the ith day where i is from 1 to 365. For example, d89 represents the 89th day with daily profile corresponding to id 1.
+
+# Device types
+
+In each Tag **District** there are as many Tags **DeviceType** as necessary for the simulation. It represents the use of electrical appliances that consume a certain amount of power and a probability of its use. Each device type contains different devices and for each device the average power (W), the sensible heat gain convective and radiative fractions and the hourly mean usage probability [0,1].
+
+### Example 
+
+```XML
+<DeviceType id="1" name="sample device">
+<Device name="device 1" avgPower="400" convectiveFraction="0.8" radiativeFraction="0.1" p1="0.1" p2="0.3" p3="0.05"
+p4="0.04" p5="0.03" p6="0.05" p7="0.8" p8="0.13" p9="0.6" p10="0.15" p11="0.18" p12="0.15" p13="0.54" p14="0.66"
+p15="0.35" p16="0.54" p17="0.73" p18="0.75" p19="0.44" p20="0.53" p21="0.61" p22="0.51" p23="0.12" p24="0.11"/>
+ </DeviceType>
+
+  <DeviceType id="2" name="Office">
+      <Device name="Office device" avgPower="130" convectiveFraction="0.8" radiativeFraction="0.1" p1="0.001" 
+ p2="0.001" p3="0.001" p4="0.001" p5="0.001" p6="0.001" p7="0.001" p8="0.2" p9="0.4" p10="0.6" p11="0.8" p12="0.8" 
+p13="0.4" p14="0.6" p15="0.8" p16="0.8" p17="0.4" p18="0.2" p19="0.001" p20="0.001" p21="0.001" p22="0.001" p23="0.001" 
+p24="0.001"/>
+    </DeviceType>
+```
+
+It defines a device type referred by the id number 1 and can contains only one **Device**. For example, device name “device 1” have average power as 400 W, convective heat gain fraction of 0.8 (convective heat gain due to this device will be 0.8*400=320 W), radiative sensible heat gains fraction of 0.1 (the remainder of 0.1 is for mechanical work) and hourly usage probability. In case, average power is not known then use 50% of the rated power of the device. In case of lighting, rated power should be used.
+
+It should be noted that all the probabilities are **mutually independent**, which means that a random number will be generated for all the devices for each time step, to select the total power and heat gains. For example, for the device “device 1” at time step 2, a random number will be generated and compared with 0.3 and if the number is less than or equal to 0.3 the device will be selected. This will be done for the entire device list in device type.
+Note: By default when the convective and radiative sensible heat gain fractions are not given, their values are assumed to be respectively 0.8 and 0.2.
 
 # Activity Types 
 In each Tag **District** there are as many Tags **ActivityType** as necessary for the simulation. Each activity type contains different activities and the hourly mean activity probability [0,1] and the device type.
@@ -139,30 +165,3 @@ d349="1" d350="1" d351="1" d352="1" d353="1" d354="1" d355="1" d356="1" d357="1"
 ```
 
 It defines yearly DHW profile identified with id number 1 and di represents the daily profile associated with the ith day where i is from 1 to 365. For example, d89 represents the 89th day with daily profile corresponding to id 1.
-
-
-# Device types
-
-In each Tag **District** there are as many Tags **DeviceType** as necessary for the simulation. It represents the use of electrical appliances that consume a certain amount of power and a probability of its use. Each device type contains different devices and for each device the average power (W), the sensible heat gain convective and radiative fractions and the hourly mean usage probability [0,1].
-
-### Example 
-
-```XML
-<DeviceType id="1" name="sample device">
-<Device name="device 1" avgPower="400" convectiveFraction="0.8" radiativeFraction="0.1" p1="0.1" p2="0.3" p3="0.05"
-p4="0.04" p5="0.03" p6="0.05" p7="0.8" p8="0.13" p9="0.6" p10="0.15" p11="0.18" p12="0.15" p13="0.54" p14="0.66"
-p15="0.35" p16="0.54" p17="0.73" p18="0.75" p19="0.44" p20="0.53" p21="0.61" p22="0.51" p23="0.12" p24="0.11"/>
- </DeviceType>
-
-  <DeviceType id="2" name="Office">
-      <Device name="Office device" avgPower="130" convectiveFraction="0.8" radiativeFraction="0.1" p1="0.001" 
- p2="0.001" p3="0.001" p4="0.001" p5="0.001" p6="0.001" p7="0.001" p8="0.2" p9="0.4" p10="0.6" p11="0.8" p12="0.8" 
-p13="0.4" p14="0.6" p15="0.8" p16="0.8" p17="0.4" p18="0.2" p19="0.001" p20="0.001" p21="0.001" p22="0.001" p23="0.001" 
-p24="0.001"/>
-    </DeviceType>
-```
-
-It defines a device type referred by the id number 1 and can contains only one **Device**. For example, device name “device 1” have average power as 400 W, convective heat gain fraction of 0.8 (convective heat gain due to this device will be 0.8*400=320 W), radiative sensible heat gains fraction of 0.1 (the remainder of 0.1 is for mechanical work) and hourly usage probability. In case, average power is not known then use 50% of the rated power of the device. In case of lighting, rated power should be used.
-
-It should be noted that all the probabilities are **mutually independent**, which means that a random number will be generated for all the devices for each time step, to select the total power and heat gains. For example, for the device “device 1” at time step 2, a random number will be generated and compared with 0.3 and if the number is less than or equal to 0.3 the device will be selected. This will be done for the entire device list in device type.
-Note: By default when the convective and radiative sensible heat gain fractions are not given, their values are assumed to be respectively 0.8 and 0.2.
