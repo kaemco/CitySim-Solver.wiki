@@ -32,7 +32,7 @@ They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat
 
 ```XML
 <Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21"
- Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="True">
+ Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="true">
 <HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>
 <DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>
 <CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>
@@ -169,7 +169,7 @@ In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolS
 
 ```XML
 CoolSource>
-<HeatPump Pmax="1.0E7" eta_tech="0.3" Ttarget="5.0" Tsource="ground" position="v ertical" depth="5.0" z1="10.0"
+<HeatPump Pmax="1.0E7" eta_tech="0.3" Ttarget="5.0" Tsource="ground" position="vertical" depth="5.0" z1="10.0"
 alpha="0.07"/>
 </CoolSource>
 
@@ -186,7 +186,7 @@ Moreover, it contains the zone id, volume, the total losses due to linear and po
 ### Example 
 
 ```XML
-<Zone id="1" Volume="1179.0686399999995" Psi="0.3" GroundFloor="false" Ninf="0.7">
+<Zone id="1" volume="1179.0686399999995" Psi="0.3" groundFloor="false" Ninf="0.7">
  <Occupants ...>
 <Walls ... >
 ...
