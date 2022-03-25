@@ -230,7 +230,7 @@ GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5" LongWaveEmissivity="
  </Wall>
 ```
 
-It defines a wall with 4 vertices, of type 7, with all other parameters easily readable in the XML format. if you do not set LongWaveEmissivity its default value is 0.9.  The walls can be fitted with photo-voltaic panels and/or solar heaters, and for that the Wall tag can be completed with details about the panel(s).
+It defines a wall with 4 vertices, of Composite type 7, with all other parameters easily readable in the XML format. if you do not set LongWaveEmissivity its default value is 0.9.  The walls can be fitted with photovoltaic panels and/or solar heaters, and for that the Wall tag can be completed with details about the panel(s).
 
 ### Example 
 
