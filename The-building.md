@@ -6,10 +6,10 @@ The Tag **Building** starts with an identification string, an internal air volum
 ###  Example
 ```XML
 
-<Building id="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">
+<Building id="1" key="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">
 ```
 
-It defines the building identified with the string "buil34", an infiltration rate of 0.4 volume per hour, a minimum set point temperature of 21°C, a maximum set point temperature of 26°C an irradiance cut-off for the automatic blinds to 100 W/m<sup>2</sup> with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
+It defines a building identified with the identification number "1" (unique per building), a key "buil34" that can be alphanumeric, an infiltration rate of 0.4 volume per hour, a minimum set point temperature of 21°C, a maximum set point temperature of 26°C an irradiance cut-off for the automatic blinds to 100 W/m<sup>2</sup> with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
 
 The **blinds** behaviour is simulated by a Sigmoid transition between fully open and fully closed https://www.wolframalpha.com/input/?i2d=true&i=plot+Divide%5B1%2C%5C%2840%291%2Bexp%5C%2840%290.2*%5C%2840%29x-100%5C%2841%29%5C%2841%29%5D+from+0+to+500 in which you can change the default values of 0.2 and 100 W/m<sup>2</sup>.
 
