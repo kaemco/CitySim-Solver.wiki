@@ -78,18 +78,18 @@ Here we have added a category. It can be the wall, the roof or the floor. NRE, G
 
 ## GroundSurface
 
-In the Tag **GroundSurfaces** there are as many Tags **Ground** as necessary to describe buildings neighbouring ground.
+In the Tag **GroundSurface** there are as many Tags **Ground** as necessary to describe the grounds around the buildings. The Ground surfaces should not be covered by buildings, but rather be around the buildings.
 
 ### Example 
 
 ```XML
 <GroundSurface>
-<Ground id="55" ShortWaveReflectance="0.2" type="8" kfactor="1" detailedSimulation ="true">
+<Ground id="55" ShortWaveReflectance="0.2" type="8" kFactor="1" detailedSimulation="true">
 <V0 x="15" y="30" z="0.0"/>
 <V1 x="15 " y="25 " z="0.0"/>
 <V2 x="40 " y="25 " z="0.0"/>
 </Ground>
-<Ground id="56" ShortWaveReflectance="0.3" type="8" kfactor="0" >
+<Ground id="56" ShortWaveReflectance="0.3" type="8" kFactor="0" >
 <V0 x="15 " y="30 " z="0.0"/>
 <V1 x="40 " y="25 " z="0.0"/>
 <V2 x="40" y="30 " z="0.0"/>
@@ -97,10 +97,12 @@ In the Tag **GroundSurfaces** there are as many Tags **Ground** as necessary to 
 </GroundSurface>
 ```
 
-It refers to two triangular ground surfaces of type number 8 and of shortwave reflectance 0.2 and 0.3. kfactor represents the green surface where 0 represents no green (such as asphalt, cemented, concrete, etc.) and 1 represents a fully watered green surface.
-For the ground surface id 55, detailedSimulation is true which represents a detailed calculation of the ground surface temperature without lumping the different layers present inside the ground. This consumes more computational time but is more accurate whereas simplified represents a lumped model which is faster in computation and less accurate.
+The **GroundSurface** tag refers to two triangular **Ground** surfaces of Composite type number 8 and of respectively a shortwave reflectance 0.2 and 0.3. For bare soil, the **kFactor** corresponds to 1 (saturated soils), 0.6-0.8 (moist soils), 0.4-0.5 dry soils and 0.1-0.2
+(arid soil). For soil covered by grass, the **kFactor** corresponds to 0.7. The reader can refer to [Coccolo (2017)](http://dx.doi.org/10.5075/epfl-thesis-7756) for more information.
 
-Note: by default, grounds will be simulated using the simplified model when the detail tag is missing.
+For the ground surface id 55, the detailedSimulation attribute is set to true which represents a detailed calculation of the ground surface temperature without lumping the different layers present inside the ground. This consumes more computational time but is more accurate. The simplified lumped model has only one temperature for the whole Composite, while the detailed model has one temperature for each Layer in the Composite.
+
+Note: by default, grounds will be simulated using the simplified model when the detailedSimulation attribute is missing.
 
 ## Trees
 
