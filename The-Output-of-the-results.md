@@ -82,10 +82,11 @@ After the District Energy Center comes the results by building. **4(Swimming_Poo
 * **ColdStockTemperature (°C)** the temperature of the cold tank.
 * **MachinePower (W)** the power necessary for the energy conversion system to provide heating or cooling.
 * **FuelConsumption (MJ)** the energy consumed by the energy conversion system in terms of fuel.
-* **ElectricConsumption (kWh)** the energy consumed by the energy conversion system in terms of electricity deduced by the photovoltaics (PV) production.
- ***SolarThermalProduction (J)** the energy provided to the heat stock by solar thermal panels.
+* **ElectricConsumption (kWh)** the energy consumed by the energy conversion system in terms of electricity.
+* **SolarPVProduction (kWh)** the energy provided by the photovoltaic panels.
+* **SolarThermalProduction (J)** the energy provided to the heat stock by solar thermal panels.
 
- When it is marked 4(Piscine_patinoire):FuelConsumption(Mj) means that it is the building id=4, its name is Pisicine_patinoire and as there is no key it gives us information about the building in general. 
+When it is marked 4(Piscine_patinoire):FuelConsumption(Mj) means that it is the building id=4, its name is Pisicine_patinoire and as there is no key it gives us information about the building in general. 
 
 
 ##  _TS 
