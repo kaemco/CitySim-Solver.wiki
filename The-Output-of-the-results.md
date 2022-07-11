@@ -82,7 +82,7 @@ After the District Energy Center comes the results by building. **4(Swimming_Poo
 * **ColdStockTemperature (°C)** the temperature of the cold tank.
 * **MachinePower (W)** the power necessary for the energy conversion system to provide heating or cooling.
 * **FuelConsumption (MJ)** the energy consumed by the energy conversion system in terms of fuel.
-* **ElectricConsumption (kWh)** the energy consumed by the energy conversion system in terms of electricity.
+* **ElectricConsumption (kWh)** the energy consumed by the energy conversion system and the appliances in terms of electricity.
 * **SolarPVProduction (kWh)** the energy provided by the photovoltaic panels.
 * **SolarThermalProduction (J)** the energy provided to the heat stock by solar thermal panels.
 
