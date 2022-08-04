@@ -319,8 +319,8 @@ The software already takes into account the effect of view factors according to 
 ```
 
 In the example, the trendline for the specified kind of PV panel has the following equation:
-`y = -5.10365e-12x^6 - 1.96234e-24x^5 + 3.41410e-08x^4 + 2.12519e-20x^3 - 6.22154e-05x^2 - 5.01138e-17x + 1`
-the coefficient c0 is the constant term of the equation, while c1 to c6 are the coefficients related to the 'x' variable of according degree.  
+`y = -5.10365e-12x^6 - 1.96234e-24x^5 + 3.41410e-08x^4 + 2.12519e-20x^3 - 6.22154e-05x^2 - 5.01138e-17x + 1`.
+The coefficient c0 is the constant term of the equation, while c1 to c6 are the coefficients related to the 'x' variable of according degree.  
 
 ## Floors 
 
