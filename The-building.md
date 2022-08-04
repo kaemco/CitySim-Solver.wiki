@@ -306,6 +306,21 @@ In Walls, Roofs, and Surfaces a **PV** Tag can be added to simulate the presence
 
 The examples define a PV panel with a reference efficiency of 21%, a nominal operating cell temperature of 45°C, a reference temperature (module temperature conditions during reference measurements) of 25°C, a voltage at a maximum power of 57.3 V, a voltage temperature coefficient of V/°C, the reference name of the product and a pvRatio of 1.0. Please note that pvRatio does not take into account GlazingRatio and it eventually overwrites the glazing surface of the element: e.g. if the GlazingRatio is set to 0.8 and pvRatio is set to 0.5, only 0.5 of glazing area is actually simulated on the element.
 
+## IAM
+
+The software already takes into account the effect of view factors according to the panel tilt angle. Within the PV model, however, the user can specify the Incident Angle Modifier coefficients to take into account the Fresnel Effect for the glass surfaces of the PV panels (https://en.wikipedia.org/wiki/Fresnel_equations). The IAM function represents the relation between the angle of incidence and the light transmission coefficient. The software computes a sixth-degree polynomial: the user's defined parameters represent the seven coefficients of the trendline of the aforementioned correlation. 
+
+### Example
+```XML
+<Wall GlazingGValue="0.47" GlazingRatio="0.5" GlazingUValue="2.3" OpenableRatio="0.5" ShortWaveReflectance="0.2" id="233742" type="107">
+          <PV Etampref="0.226" Tcnoct="41.5" Tref="25" Vmp="64.8" muVoc="-0.1768" name="Sunpower_SPR_MAX3_400" pvRatio="1.0">
+            <IAM c0="1" c1="-5.01138e-17" c2="-6.22154e-05" c3="2.12519e-20" c4="3.41410e-08" c5="-1.96234e-24" c6="-5.10365e-12" />
+          </PV>
+```
+
+In the example, the trendline for the specified kind of PV panel has the following equation:
+`y = -5.10365e-12x^6 - 1.96234e-24x^5 + 3.41410e-08x^4 + 2.12519e-20x^3 - 6.22154e-05x^2 - 5.01138e-17x + 1`
+the coefficient c0 is the constant term of the equation, while c1 to c6 are the coefficients related to the 'x' variable of according degree.  
 
 ## Floors 
 
