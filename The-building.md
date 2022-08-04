@@ -285,6 +285,28 @@ It defines a MicroWindTurbine with cut-in speed of 3 m/s, rated speed of 12 m/s,
 The airDensity parameter of 1.2 kg/m3 is the atmospheric air density in which the micro wind turbine was tested and provided in the specification sheet from the manufacturer. The turbine hub height is 2 m, and Alpha of 0.25 and Gamma of 0.67 are parameters from the terrain description around the turbine (see the Table below).
 Note: the micro wind turbine uses the building height (z coordinate of the centroid of the roof) in the model where the z-axis origin is taken at the meteorological station altitude.
 
+## PV Panels
+
+In Walls, Roofs, and Surfaces a **PV** Tag can be added to simulate the presence of PV panels on each specific element. Each **PV** Tag is attached to the surface element to cover with panels and includes the technical properties of the panels.
+
+### Example 
+```XML
+<Wall GlazingGValue="0.47" GlazingRatio="0.1" GlazingUValue="2.3" OpenableRatio="0.5" ShortWaveReflectance="0.2" id="233702" type="107">
+          <PV Etampref="0.21" Tcnoct="45" Tref="25" Vmp="57.3" muVoc="-0.1674" name="SunPower X21-335-BLK" pvRatio="1.0" />
+          <V0 x="-497.84899999946356" y="-1047.109700000845" z="649.1275273789063" />
+          <V1 x="-499.1655000001192" y="-1047.2646999983117" z="649.7595273789063" />
+```
+### Example 
+```XML
+<Roof GlazingGValue="0.7" GlazingRatio="0.3" GlazingUValue="1.4" OpenableRatio="0.0" ShortWaveReflectance="0.2" id="233686" type="119">
+          <PV Etampref="0.21" Tcnoct="45" Tref="25" Vmp="57.3" muVoc="-0.1674" name="SunPower X21-335-BLK" pvRatio="1.0" />
+          <V0 x="-481.8339999988675" y="-1042.0069999983534" z="652.9735273789063" />
+          <V1 x="-491.53310000151396" y="-1043.1454000016674" z="653.2828273789062" />
+```
+
+The examples define a PV panel with a reference efficiency of 21%, a nominal operating cell temperature of 45°C, a reference temperature (module temperature conditions during reference measurements) of 25°C, a voltage at a maximum power of 57.3 V, a voltage temperature coefficient of V/°C, the reference name of the product and a pvRatio of 1.0. Please note that pvRatio does not take into account GlazingRatio and it eventually overwrites the glazing surface of the element: e.g. if the GlazingRatio is set to 0.8 and pvRatio is set to 0.5, only 0.5 of glazing area is actually simulated on the element.
+
+
 ## Floors 
 
 In each Tag **Zone** there are as many Tags **Floors** as necessary to describe the building's ground floor. A floor represents the surface area considered in contact with the soil and its conductance is computed from the Composite given as a reference or attributed directly with the U-value given in the Composite. 
