@@ -314,12 +314,12 @@ The software already takes into account the effect of view factors according to 
 ```XML
 <Wall GlazingGValue="0.47" GlazingRatio="0.5" GlazingUValue="2.3" OpenableRatio="0.5" ShortWaveReflectance="0.2" id="233742" type="107">
           <PV Etampref="0.226" Tcnoct="41.5" Tref="25" Vmp="64.8" muVoc="-0.1768" name="Sunpower_SPR_MAX3_400" pvRatio="1.0">
-            <IAM c0="1" c1="-5.01138e-17" c2="-6.22154e-05" c3="2.12519e-20" c4="3.41410e-08" c5="-1.96234e-24" c6="-5.10365e-12" />
+            <IAM c0="0.96" c1="0.6246" c2="-3.9912" c3="10.42" c4="-13.472" c5="8.542" c6="-2.14" />
           </PV>
 ```
 
 In the example, the trendline for the specified kind of PV panel has the following sixth-degree polynomial equation:
-`y = -5.10365e-12x^6 - 1.96234e-24x^5 + 3.41410e-08x^4 + 2.12519e-20x^3 - 6.22154e-05x^2 - 5.01138e-17x + 1`.
+`y = -2.14x^6 + 8.542x^5 - 13.472x^4 + 10.42x^3 - 3.9912x^2 + 0.6246^x + 0.96`.
 The coefficient c0 is the constant term of the equation, while c1 to c6 are the coefficients related to the 'x' variable of according degree.  
 
 ## Floors 
