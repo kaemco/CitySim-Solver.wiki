@@ -1,38 +1,38 @@
 # The header 
 
-CitySim needs a .cli file that contains all weather and climate data. You can find this data on the [Meteonorm](https://meteonorm.com/) website. If your .cli file does not contain the field topology, you will need to provide CitySim with a .hor file that investigates the far field obstruction of the skyline. You can also create a .hor file with the help of Meteonorm.
-Each Climate File (.cli format) starts with a header that contains the city, and its geographical position. To provide you with the necessary information to create a .cli file, consult the city in which you want to carry out your study or contact a weather station.
+CitySim needs a .cli file that contains climatic data. You can generate this data using the [Meteonorm](https://meteonorm.com/) software or providing your own weather measurements using the specific format of the file described below. Additionnaly to the .cli file, you can use a horizon profile to take into account the far-field obstructions of the skyline. The corresponding .hor file can also be created with the help of Meteonorm or measured by yourself.
+
+Each Climate File (.cli format) starts with a header that contains the geographical location of the weather station. An example is provided below for the city of Basel which is lattitude 47.55°N and longitude 7.583°E, 316 m above sea level and meridian 1 corresponding to UTC+1.
 
 ### Example 
 
 ```XML
-Basel 47.55,7.583,316,1
+Basel 
+47.55,7.583,316,1
 ```
-
-It defines Basel’s latitude, longitude, altitude and meridian (in hours positive in the east direction). 
 
 ## The meteorological data 
 
-Each Climate File contains meteorological data for a year, organized by day, month and hours. It comprises the following information: 
+Each Climate File contains meteorological data for a year, organized by day, month and hour. It comprises the following information: 
 
 |    |      name     |  units |
 |----------|:-------------:|------:|
 | d |  day |  |
 | m |    month   |    |
 | h | hour |     |
-| G Dh | Diffuse horizontal irradiance |    W/m2 |
-| G Bh | Beam normal irradiance  |    W/m2 |
+| G Dh | Diffuse horizontal irradiance |    W/m<sup>2</sup> |
+| G Bh | Beam normal irradiance  |    W/m<sup>2</sup> |
 | Ta | Air temperature |    °C |
 | Ts | Soil Temperature |    °C |
 | FF | Wind speed |    m/s |
 | DD | Wind Direction |    ° |
 | RH | Relative Humidity |    % |
 | RR | Precipitation |    mm |
-| N | Nebulosity |    Octas |
+| N | Nebulosity |    octa |
 
-The azimuth for the Wind direction are given as °North clockwise. 
+The azimuth for the Wind direction are given as °North Clockwise. 
 
-Your .cli file must be coded as a table. 
+The .cli file must be coded as a table separated with tabulators (\t). 
 
 ### Example
 
