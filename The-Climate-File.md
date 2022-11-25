@@ -4,7 +4,7 @@ CitySim needs a .cli file that contains climatic data. You can generate this dat
 
 Each Climate File (.cli format) starts with a header that contains the geographical location of the weather station. An example is provided below for the city of Basel which is lattitude 47.55°N and longitude 7.583°E, 316 m above sea level and meridian 1 corresponding to UTC+1.
 
-### Example 
+### The header
 
 ```XML
 Basel 
@@ -32,7 +32,22 @@ Each Climate File contains meteorological data for a year, organized by day, mon
 
 The azimuth for the Wind direction are given as °North Clockwise. 
 
-The .cli file must be coded as a table separated with tabulators (\t). 
+The .cli file must be coded as a table separated with tabulators (\t).
+
+If the weather station does not provide G_Dh and G_Bh, alternatively those two columns can be replaced by:
+
+|    |      name     |  units |
+|----------|:-------------:|------:|
+| G Dh | Diffuse horizontal irradiance |    W/m<sup>2</sup> |
+| G h | Global horizontal irradiance  |    W/m<sup>2</sup> |
+
+or just:
+
+|    |      name     |  units |
+|----------|:-------------:|------:|
+| G h | Global horizontal irradiance  |    W/m<sup>2</sup> |
+
+in the order of precision of the possible radiation calculation.
 
 ### Example
 
