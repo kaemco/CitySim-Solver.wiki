@@ -38,14 +38,14 @@ If the weather station does not provide G_Dh and G_Bn, alternatively those two c
 
 |    |      name     |  units |
 |----------|:-------------:|------:|
-| G Dh | Diffuse horizontal irradiance |    W/m<sup>2</sup> |
-| G h | Global horizontal irradiance  |    W/m<sup>2</sup> |
+| G_Dh | Diffuse horizontal irradiance |    W/m<sup>2</sup> |
+| G_h | Global horizontal irradiance  |    W/m<sup>2</sup> |
 
 or just:
 
 |    |      name     |  units |
 |----------|:-------------:|------:|
-| G h | Global horizontal irradiance  |    W/m<sup>2</sup> |
+| G_h | Global horizontal irradiance  |    W/m<sup>2</sup> |
 
 in the order of precision of the possible radiation calculation.
 
