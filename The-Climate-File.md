@@ -20,8 +20,8 @@ Each Climate File contains meteorological data for a year, organized by day, mon
 | d |  day |  |
 | m |    month   |    |
 | h | hour |     |
-| G Dh | Diffuse horizontal irradiance |    W/m<sup>2</sup> |
-| G Bh | Beam normal irradiance  |    W/m<sup>2</sup> |
+| G_Dh | Diffuse horizontal irradiance |    W/m<sup>2</sup> |
+| G_Bn | Beam normal irradiance  |    W/m<sup>2</sup> |
 | Ta | Air temperature |    °C |
 | Ts | Soil Temperature |    °C |
 | FF | Wind speed |    m/s |
@@ -34,7 +34,7 @@ The azimuth for the Wind direction are given as °North Clockwise.
 
 The .cli file must be coded as a table separated with tabulators (\t).
 
-If the weather station does not provide G_Dh and G_Bh, alternatively those two columns can be replaced by:
+If the weather station does not provide G_Dh and G_Bn, alternatively those two columns can be replaced by:
 
 |    |      name     |  units |
 |----------|:-------------:|------:|
