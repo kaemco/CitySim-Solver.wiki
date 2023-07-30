@@ -30,7 +30,7 @@ It defines a profile every 10° in azimuth with an elevation of 2° for the obst
 
 # Composite
 
-In each Tag **District** there are as many Tags **Composite** as necessary for the simulation. Each composite contains the physical information about the walls, roofs and grounds: the layers from outside to inside and for each layer the name, the thickness, thermal conductivity, specific heat and density.
+In each Tag **District** there are as many Tags **Composite** as necessary for the simulation. Each composite contains the physical information about the walls, roofs and grounds: the **layers from outside to inside** and for each layer the name, the **Thickness** $\mathrm{(m)}$, thermal **Conductivity** $\mathrm{(W/(m \cdot K))}$, specific heat **Cp** $\mathrm{(J/(kg \cdot K))}$ and **Density** $\mathrm{(kg/m^3)}$.
 
 ### Example 
 ```XML
@@ -43,7 +43,7 @@ In each Tag **District** there are as many Tags **Composite** as necessary for t
 </Composite>
 ```
 
-It defines a composite referred by the id number 7 which contains 5 layers and can be used for a Wall. The NRE contains a value for the Non-Renewable Energy (MJ/kg) content of the material, the GWP a value for the Global Warming Potential (kgCO2/kg) of the material, and the UBP (points/kg) a value for the eco-points.
+It defines a composite referred by the id number 7 which contains 5 layers and can be used for a Wall. The NRE contains a value for the Non-Renewable Energy $\mathrm{(MJ/kg)}$ content of the material, the GWP a value for the Global Warming Potential $\mathrm{(kg_{CO_2} / kg)}$ of the material, and the UBP $\mathrm{(points/kg)}$ a value for the eco-points.
 
 ### Another example 
 ```XML
@@ -55,26 +55,12 @@ It defines a composite referred by the id number 7 which contains 5 layers and c
 </Composite>
 ```
 
-It defines a composite referred by the id number 8 which contains 4 layers (asphalt, sand, gravel, molasse) that can be used for a Ground.
+It defines a composite referred by the id number 8 which contains 4 layers (asphalt, sand, gravel, molasse) that can be used for a Ground, again with **layers mentioned from outside to inside** the ground.
 
 Finally, a composite for a Roof or Ground can be simplified by giving only the corresponding U-value. The U-value includes all the parameters of a layer. The following example illustrates this last element:
 ```XML
 <Composite id="9" Uvalue=”0.2” name="Minergie">
 ```
-
-### Example 
-
-```XML
-<Composite id="4" name="LesosaiBTK W 1" category="Wall">
-<Layer Thickness="0.0200" Conductivity="0.8700" Cp="1101.59998" Density="1800" NRE="0" GWP="0" UBP="0"/>
-<Layer Thickness="0.1600" Conductivity="0.0360" Cp="601.200012" Density="60" NRE="0" GWP="0" UBP="0"/>
-<Layer Thickness="0.0001" Conductivity="0.2000" Cp="1400" Density="960" NRE="0" GWP="0" UBP="0"/>
-<Layer Thickness="0.2000" Conductivity="0.3500" Cp="900" Density="1100" NRE="0" GWP="0" UBP="0"/>
-<Layer Thickness="0.0200" Conductivity="0.7000" Cp="900" Density="1400" NRE="0" GWP="0" UBP="0"/>
-</Composite>
-```
-
-Here we have added a category. It can be the wall, the roof or the floor. NRE, GWP and UBP are ecological indicators. 
 
 ## GroundSurface
 
