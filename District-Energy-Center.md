@@ -1,7 +1,7 @@
 # The District Energy Center 
 
 As its name suggests, the DEC is the link between the buildings and the energy part. 
-The tag **DistrictEnergyCenter** must have as attributes its unique “id” number, and parameters of its heat transfer fluid : the heat capacity “Cp” in J/(kg*K), its mass density “rho” in kg/m^3 and its dynamic viscosity “mu”. For now, one can choose the dynamic viscosity among either “0.0004” or “Vogel-Fulcher-Tammann” options, which correspond to a constant value of 0.0004 Pa*s and the Vogel-Fulcher-Tammann empirical formula for water which depends on temperature.
+The tag **DistrictEnergyCenter** must have as attributes its unique “id” number, and parameters of its heat transfer fluid : the heat capacity “Cp” in $\mathrm{J/(kg \cdot K)}$, its mass density “rho” in $\mathrm{kg/m^3}$ and its dynamic viscosity “mu”. For now, one can choose the dynamic viscosity among either “0.0004” or “Vogel-Fulcher-Tammann” options, which correspond to a constant value of 0.0004 $\mathrm{Pa \cdot s}$ and the Vogel-Fulcher-Tammann empirical formula for water which depends on temperature.
 
 ### Example 
 ```XML
@@ -9,7 +9,7 @@ The tag **DistrictEnergyCenter** must have as attributes its unique “id” num
 </DistrictEnergyCenter>
 ```
 
-It defines a district energy center with an id of 8 and a heat-transfer fluid of 4180 J/(kg*K), 990 kg/m^3 and a dynamic viscosity following the Vogel-Fulcher-Tammann empirical formula for water.
+It defines a district energy center with an id of 8 and a heat-transfer fluid of 4180 $\mathrm{J/(kg \cdot K)}$, 990 $\mathrm{kg/m^3}$ and a dynamic viscosity following the Vogel-Fulcher-Tammann empirical formula for water.
 
 ## Explication of the nodes
 
@@ -46,7 +46,7 @@ The PipePair tag represents a pipe that is connected to two nodes. Some connecti
 
 ## ThermalStation
 
-Each DistrictEnergyCenter must have one or more thermal stations. They are defined with the tag ThermalStation which are child elements of the DistrictEnergyCenter. The first two attributes of a ThermalStation are “beginDay” and “endDay” which define when the energy conversion unit is turned on. For example beginDay=”2” and endDay=”364” means the energy conversion unit is turned on from Jan 2nd to Dec 30th. Then attribute “linkedNodeId” contains the id of the ThermalStationNodePair that it is connected to. Finally attribute “type” has possibilities “simple” and “seasonalStorageHeating”. The “simple” type can only produce heat or cold.
+Each DistrictEnergyCenter must have one or more thermal stations. They are defined with the tag ThermalStation which are child elements of the DistrictEnergyCenter. The first two attributes of a ThermalStation are “beginDay” and “endDay” which define when the energy conversion unit is turned on. For example beginDay=”2” and endDay=”364” means the energy conversion unit is turned on from Jan 2<sup>nd</sup> to Dec 30<sup>th</sup>. Then attribute “linkedNodeId” contains the id of the ThermalStationNodePair that it is connected to. Finally attribute “type” has possibilities “simple” and “seasonalStorageHeating”. The “simple” type can only produce heat or cold.
 
 ### Example 
 ```XML
@@ -54,11 +54,11 @@ Each DistrictEnergyCenter must have one or more thermal stations. They are defin
 </ThermalStation>
 ```
 
-The “seasonalStorageHeating” type can be used with prosumer substations and can store solar thermal heat in its seasonal storage. The “seasonalStorageHeating” type requires another attribute “kvMax” in m^3/h which describes the valve’s maximal flow coefficient when in storage mode. This type also requires a child element “Storage” to describe the storage tank.
+The “seasonalStorageHeating” type can be used with prosumer substations and can store solar thermal heat in its seasonal storage. The “seasonalStorageHeating” type requires another attribute “kvMax” in $\mathrm{m^3/h}$ which describes the valve’s maximal flow coefficient when in storage mode. This type also requires a child element “Storage” to describe the storage tank.
 
 ## Storage
 
-In each Tag **ThermalStation** there is a Tag **Storage** has attribute “type”, with only one possibility implemented so far called “simple”. The “simple” type needs attributes “initialTemperature” which describes the storages’s temperature at the start of the simulation in degrees Celsius and “heatCapacity” in J/kg.
+In each Tag **ThermalStation** there is a Tag **Storage** has attribute “type”, with only one possibility implemented so far called “simple”. The “simple” type needs attributes “initialTemperature” which describes the storages’s temperature at the start of the simulation in degrees Celsius and “heatCapacity” in $\mathrm{J/kg}$.
 ```XML
 <Storage type="simple" initialTemperature="30" heatCapacity="10000000000"/>
 ```
@@ -78,9 +78,7 @@ All thermal stations need child elements “Pump”, “TemperatureSetpoint”, 
 
 ## Pump
 
-The Pump has attribute “efficiencyPump”, a number between 0 and 1 describing the ratio of hydraulic power given to the fluid over the electrical power consumption. Then attributes “n0” in
- 
-rotations per min, “a0” in Pa, “a1” in Pa*s/kg and “a2” in Pa*s^2/kg^2 describe the performance of the pump to increase pressure (see Pierre Cognet’s Master Thesis for further explanations).
+The Pump has attribute “efficiencyPump”, a number between 0 and 1 describing the ratio of hydraulic power given to the fluid over the electrical power consumption. Then attributes “n0” in rotations per min, “a0” in $\mathrm{Pa}$, “a1” in $\mathrm{Pa \cdot s/kg}$ and “a2” in $\mathrm{Pa \cdot s^2/kg^2}$ describe the performance of the pump to increase pressure (see Pierre Cognet’s Master Thesis for further explanations).
 ```XML
 <Pump efficiencyPump="0.6" n0="1000" a0="1247180" a1="-1640.236" a2="-0.00016031"/>
 ```
@@ -124,7 +122,7 @@ The “affine” needs at least two of attributes “massFlow1”, “massFlow2�
 We speak about Boiler in the Tag **Building** and more precisely in the Tag **HeatSoure**. [Boiler](https://github.com/kaemco/CitySim-Solver/wiki/The-building/#boiler)
 ## Network 
 
-The **DistrictEnergyCenter** tag contains a child element **Network**. It needs the attribute “soilkValue” in W/(m*K) describing the thermal conductivity of the soil around the pipes. The Network contains many child elements to describe the pipeline graph structure called the “NodePair”s, “ThermalStationNodePair”s, “SubstationNodePair”s and “Pipepair”s.
+The **DistrictEnergyCenter** tag contains a child element **Network**. It needs the attribute “soilkValue” in $\mathrm{W/(m \cdot K)}$ describing the thermal conductivity of the soil around the pipes. The Network contains many child elements to describe the pipeline graph structure called the “NodePair”s, “ThermalStationNodePair”s, “SubstationNodePair”s and “Pipepair”s.
 
 ```XML
 <Network soilkValue=”0.5”>
@@ -162,7 +160,7 @@ The **PipePair** represents the two parallel pipes in the network. They need an 
 
 # PipePair
 
-The PipePair contains two child elements, the SupplyPipe and the ReturnPipe, to offer the possibility to have different parameters. Each Pipe requires attribute “insulationThick” which is the insulation thickness in meters, the attribute “insulationkValue” which is the insulation thermal conductivity in W/(K*m) and the attribute “buriedDepth” which the depth below the surface of the pipe in meters.
+The PipePair contains two child elements, the SupplyPipe and the ReturnPipe, to offer the possibility to have different parameters. Each Pipe requires attribute “insulationThick” which is the insulation thickness in meters, the attribute “insulationkValue” which is the insulation thermal conductivity in $\mathrm{W/(m \cdot K)}$ and the attribute “buriedDepth” which the depth below the surface of the pipe in meters.
 
 ### Example 
 
