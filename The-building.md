@@ -89,13 +89,11 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 
 ```XML
 <HeatSource>
-<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" 
-position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" depth="5.0" z1="10.0" alpha="0.07"/>
 </HeatSource>
 ```
 
-
-It defines a heat pump for heating (as heat source) or cooling (as cool source) with a maximum power of 1000 W, a technical efficiency of 0.3, a ground source with vertical pipes from 5m to 10m deep in a soil thermal diffusivity of 0.07 m2/day. As heat source, the target temperature is 55°C and as cool source, the target temperature is 5°C.
+The previous example defines a heat pump for heating (as heat source) with a maximum power of 1000 W and a target temperature of 55°C, a technical efficiency of 0.3, a ground source with vertical pipes from 5 m to 10 m deep in a soil thermal diffusivity of 0.07 $\mathrm{m^2/day}$. If you do not specify attribute z1, the pipes are considered as horizontal. The same Tag can be used for cooling, but in general with a target temperature of 5°C.
 
 ## CHP
 
