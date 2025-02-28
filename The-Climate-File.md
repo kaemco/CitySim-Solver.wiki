@@ -23,7 +23,7 @@ Each Climate File contains meteorological data for a year, organized by day, mon
 | G_Dh | Diffuse horizontal irradiance |    W/m<sup>2</sup> |
 | G_Bn | Beam normal irradiance  |    W/m<sup>2</sup> |
 | Ta | Air temperature |    °C |
-| Ts | Soil Temperature |    °C |
+| Tg | Ground Temperature |    °C |
 | FF | Wind speed |    m/s |
 | DD | Wind Direction |    ° |
 | RH | Relative Humidity |    % |
@@ -31,6 +31,8 @@ Each Climate File contains meteorological data for a year, organized by day, mon
 | N | Nebulosity |    octa |
 
 The azimuth for the Wind direction are given as °North Clockwise. 
+
+The Ground Temperature Tg is the temperature monitored at a depth corresponding to the Ground Composite, generally between 0.5 and 4 m deep.
 
 The .cli file must be coded as a table separated with tabulators (\t).
 
