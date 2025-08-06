@@ -24,7 +24,7 @@ Contains all the data in the .cli file, nothing was calculated by CitySim.
 
 ##  _CM 
 
-Contains the MRT and comfort indices ITS and Comfa*
+Contains the MRT and comfort indices ITS, Comfa* and UTCI
 
 ##  _DL 
 
