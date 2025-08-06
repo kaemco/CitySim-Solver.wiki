@@ -80,7 +80,7 @@ After the District Energy Center comes the results by building. **4(Swimming_Poo
 * **HeatStockTemperature (°C)** the temperature of the heat tank.
 * **DHWStockTemperature (°C)** the temperature of the domestic hot water tank (if applicable).
 * **ColdStockTemperature (°C)** the temperature of the cold tank.
-* **MachinePower (W)** the thermal power provided for heating or extracted for cooling.
+* **MachinePower (W)** the total thermal power provided for space heating and domestic hot water, and extracted for cooling.
 * **FuelConsumption (MJ)** the energy consumed by the energy conversion system in terms of fuel.
 * **ElectricConsumption (kWh)** the energy consumed by the energy conversion system and the appliances in terms of electricity.
 * **SolarPVProduction (kWh)** the energy provided by the photovoltaic panels.
