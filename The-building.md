@@ -1,57 +1,39 @@
 # The Building
 
-Here all physical information about the buildings must be provided.
-The Tag **Building** starts with an identification string, an internal air volume, an infiltration rate, a minimum temperature, a maximum temperature and if the building should be thermally simulated or not.
+The Tag **Building** starts with an identification number (id), an identification string (key), an infiltration rate for the whole building (Ninf), blinds behaviour parameters (BlindsLambda and BlindsIrradianceCutOff) and if the building should be thermally simulated or not (Simulate).
 
 ###  Example
 ```XML
 
-<Building id="1" key="buil34" Ninf="0.4" Tmin="21.0" Tmax="26.0" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">
+<Building id="1" key="buil34" Ninf="0.4" BlindsLambda=”0.2” BlindsIrradianceCutOff=”100” Simulate="true">
 ```
 
-It defines a building identified with the identification number "1" (unique per building), a key "buil34" that can be alphanumeric, an infiltration rate of 0.4 volume per hour, a minimum set point temperature of 21°C, a maximum set point temperature of 26°C an irradiance cut-off for the automatic blinds to 100 W/m<sup>2</sup> with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
+It defines a building identified with the identification number "1" (unique per building), a key "buil34" that can be alphanumeric, an infiltration rate of 0.4 volume per hour (ACH), an irradiance cut-off for the automatic blinds of 100 W/m<sup>2</sup> with a smooth transition (λ=0.2) and a thermal simulation tag set to “true”.
 
 The **blinds** behaviour is simulated by a Sigmoid transition between fully open and fully closed https://www.wolframalpha.com/input/?i2d=true&i=plot+Divide%5B1%2C%5C%2840%291%2Bexp%5C%2840%290.2*%5C%2840%29x-100%5C%2841%29%5C%2841%29%5D+from+0+to+500 in which you can change the default values of 0.2 and 100 W/m<sup>2</sup>.
 
-The tag **building** contains also information about the heat, cool and domestic hot water (DHW) tanks that are in between the energy conversion systems and the space heating, cooling and domestic hot water demands. DHW means Daily Hot Water. 
+The tag **building** contains also information about the heat, cool and domestic hot water (DHW) tanks that are in between the energy conversion systems and the space heating, cooling and domestic hot water demands.
 
 ### Example 
 ```XML
-<HeatTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="30.0" 
-Tmax="35.0" Tcritical="90.0"/> 
-<DHWTank V="0.2" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="50.0"
- Tmax="70.0" Tcritical="90.0" Tinlet="5.0" />
+<HeatTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="30.0" Tmax="35.0" Tcritical="90.0"/> 
+<DHWTank V="0.2" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="50.0" Tmax="70.0" Tcritical="90.0" Tinlet="5.0"/>
 <CoolTank V="0.01" phi="20.0" rho="1000.0" Cp="4180.0" Tmin="5.0" Tmax="20.0"/>
 ```
 
-
-
-They are three tanks of 0.01 m3 of a liquid of density 1000 kg/m3, specific heat of 4180 J/(kg K), the thermal losses of the tank are of 20 W/K, the requested temperature range is between 20°C and 35°C and then 90°C as the critical temperature for the heat tank, 5°C and 20°C for the cool tank and the range is between 50°C and 70°C with a critical temperature of 90°C for the DHW tank and its inlet temperature of the water is given as 5°C.
-
-###  Example for Building begin 
-
-```XML
-<Building id="BCB888" key="901207" Ninf="0.55" Vi="67768.7734" Tmin="21"
- Tmax="26" BlindsLambda="0.017" BlindsIrradianceCutOff="300" Simulate="true">
-<HeatTank V="50" phi="200" rho="1000" Cp="4180" Tmin="20" Tmax="35" Tcritical="90"/>
-<DHWTank V="0.2" phi="2.5" rho="1000" Cp="4180" Tmin="50" Tmax="70" Tcritical="90" Tinlet="5"/>
-<CoolTank V="20" phi="20" rho="1000" Cp="4180" Tmin="5" Tmax="20"/>
-<HeatSource beginDay="288" endDay="135">
-<Substation linkedNodeId="12" designThermalPower="39362.66666666666" 
-designTempDifference="18.448185363615472" designEpsilon="0.6" type="simple"/>
-</HeatSource>
-</Building>
-```
+They represent three tanks of 0.01 m<sup>3</sup> of a liquid of density 1000 kg/m<sup>3</sup>, specific heat of 4180 J/(kg K), the thermal losses of the tank are of 20 W/K, the requested temperature range is between 20°C and 35°C and then 90°C as the critical temperature for the heat tank, 5°C and 20°C for the cool tank and the range is between 50°C and 70°C with a critical temperature of 90°C for the DHW tank and its inlet water temperature is given as 5°C.
 
 ## HeatSource 
 
-There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** can contain the Tag **Substation**, **Boiler**, **HeatPump** but also the Tag **CHP** and **CHP-HP** which represents the Combine Heat and Power and the Combine Heat and Power combined with a HeatPump.The HeatSource tag can only contain one source. For example : 
+There is also a Tag **HeatSource** in the Tag **Building**. The tag **HeatSource** can contain the Tag **Substation**, **Boiler**, **HeatPump** but also the Tag **CHP** and **CHP-HP** which represents respectively Combined Heat and Power and Combined Heat and Power with a HeatPump. The HeatSource tag can only contain one source. For example : 
 
 ```XML
 <HeatSource beginDay="288" endDay="135">
 <Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>
 </HeatSource>
 ```
+
+## Substation
 
 A special feature of the HeatSource is the prosumer. The “prosumer” type represents the possibility to inject solar thermal heat into the **network**. To inject the heat, it pumps the fluid from return to supply at a desired mass flow rate to the setpoint temperature, with the setpoint differential pressure. Therefore it needs a pump and a flow control valve. To define these, the substation must have attribute “kvMaxFlowControlValve” which is the maximal flow coefficient of the flow control valve in m^3/h. The Substation must have child elements that define a Pump, a **TemperatureSetpoint** and a **PressureSetpoint.**
 
@@ -71,21 +53,29 @@ designThermalPower="15000" linkedNodeId="2">
 
 ## Boiler
 
-**HeatSource** Tag can also take a **Boiler** like this example : 
+**HeatSource** Tag can also take a simple **Boiler** like this example: 
 
 ```XML
 <HeatSource beginDay="288" endDay="135">
-<Boiler Pmax="500000" eta_th="0.96" name="boiler1"/>
+<Boiler Pmax="500000" eta_th="0.96"/>
 </HeatSource>
 ```
 
-Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When you use the boiler for the District Energy Center you should not put a name. For example : 
-
-```XML
-<Boiler Pmax="3200000.0" eta_th="0.95"/>
-```
+Boiler has a maximum power (Pmax) of 500000 W, a thermal efficiency (eta_th) of 0.96. The results will show a Fuel Consumption.
 
 ## HeatPump
+
+An **air heat pump** is given by the following parameters:
+
+```XML
+<HeatSource>
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="air"/>
+</HeatSource>
+```
+
+where Pmax is the maximum electrical power, eta_tech is the technical efficiency, Ttarget is the target temperature and Tsource is defined as the outdoor air temperature.
+
+A **ground heat pump** is given by the following parameters:
 
 ```XML
 <HeatSource>
@@ -93,13 +83,11 @@ Boiler takes the Pmax = 500000 W, eta_th = 0.96 and his name is boiler1. When yo
 </HeatSource>
 ```
 
-The previous example defines a heat pump for heating (as heat source) with a maximum power of 1000 W and a target temperature of 55°C, a technical efficiency of 0.3, a ground source with vertical pipes from 5 m to 10 m deep in a soil thermal diffusivity of 0.07 $\mathrm{m^2/day}$. If you do not specify attribute z1, the pipes are considered as horizontal. The same Tag can be used for cooling, but in general with a target temperature of 5°C.
+with maximum electrical power of 1000 W, a target temperature of 55°C, a technical efficiency of 0.3, a ground source temperature with vertical pipes from 5 m to 10 m deep in a soil thermal diffusivity of 0.07 $\mathrm{m^2/day}$. If you do not specify attribute z1, the pipes are considered as horizontal.
 
 ## CHP
 
-The HeatSource tag can also take CHP as a source which represents the combined Heat and Power. 
-
-### Example 
+The HeatSource tag can also take a cogeneration heat and power (CHP) as in the following example: 
 
 ```XML
 <HeatSource beginDay="288" endDay="135">
@@ -107,38 +95,29 @@ The HeatSource tag can also take CHP as a source which represents the combined H
 </HeatSource>
 ```
 
-It defines a cogeneration system (heat and power) with a maximum thermal power of 5000 W, a thermal efficiency of 0.35 and an electrical efficiency of 0.6, a minimum part load coefficient of 0.2 (under which the cogeneration device does not start).
-
+with a maximum thermal power of 5000 W, a thermal efficiency of 0.35 and an electrical efficiency of 0.6, a minimum part load coefficient of 0.2 (under which the cogeneration device does not start).
 
 ## CHP-HP 
 
-In the Tag **HeatSource** there could be a **CHP-HP** which represents a heatpump combined with a combined heat and power. The cogeneration system can be coupled with a heat pump, in which the electricity produced is used to drive the heat pump. 
-
-### Example 
+The cogeneration can be combined with a heat pump, in which configuration the electricity produced is used to run the heat pump.
 
 ```XML
 <HeatSource>
 <CHP-HP Pmax="1000" eta_th="0.6" eta_el="0.4" minPartLoadCoeff="0.2">
-<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" 
-position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
+<HeatPump Pmax="1000" eta_tech="0.3" Ttarget="55" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
 </CHP-HP>
 </HeatSource>
 ```
 
-we have the same parameters as for the CHP but in addition we have to add a HeatPump to complete the parameters. 
+in which we have the same parameters as for the CHP but in addition we have to add the parameters of a HeatPump. 
 
 ## Substation
 
-To add a **Substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a
-number between zero and one, describing the performance to exchange heat (linked to the effectiveness method, see documentation for further detail). Substations also have the attribute “type” which can be “simple” or “prosumer”. For the “simple” type, nothing more is needed. 
-
-### Example 
+To add a **Substation** to a building, one must in the scope of tag **Building**, to either the **HeatSource** or **CoolSource** child element add the Substation tag. Substations must have attribute “linkedNodeId” which is the id of the SubstationNodePair to which it is linked. It also has attribute “designThermalPower” describing the nominal thermal power that can be exchanged at the substation, in Watts and always positive even if it is a CoolSource. It also has attribute “designTempDifference” which is the temperature difference the substation aims to have (especially at nominal power), in degrees Celsius and always positive. It also has attribute “designEpsilon”, a number between zero and one, describing the performance to exchange heat (linked to the effectiveness method, see documentation for further detail). Substations also have the attribute “type” which can be “simple” or “prosumer”. For the “simple” type, nothing more is needed. 
 
 ```XML
 <CoolSource beginDay="136" endDay="257">
-<Substation type="simple" designEpsilon="0.8" designTempDifference="10" 
-designThermalPower="8000"
-linkedNodeId="39"/>
+<Substation type="simple" designEpsilon="0.8" designTempDifference="10" designThermalPower="8000" linkedNodeId="39"/>
 </CoolSource>
 ```
 
@@ -148,41 +127,35 @@ In Tag **HeatSource** there may be a **SubstationHP** which means that the subst
 
 ```XML
 <HeatSource beginDay="258" endDay="135">
-<SubstationHP linkedNodeId="7" designThermalPower="360000" 
-designTempDifference="5" designEpsilon="0.6" type="simple" 
-Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" 
-position="vertical" depth="5" z1="10" alpha="0.07"/>
+<SubstationHP linkedNodeId="7" designThermalPower="360000" designTempDifference="5" designEpsilon="0.6" type="simple" Pmax="360000" eta_tech="0.3" Ttarget="70" Tsource="ground" position="vertical" depth="5" z1="10" alpha="0.07"/>
 </HeatSource>
 ```
 
 The input parameters for the **SubstationHP** are the same as for the Substation. The additional parameters are those that characterise the HeatPump. Pmax represents the electrical capacity of the HeatPump. 
 
 
-
 ## CoolSource 
 
 In each Tag **Building** there is also a Tag **CoolSource**. And in each **CoolSource** there is a Tag **Substation** or a **HeatPump**.
 
-### Example 
-
 ```XML
 <CoolSource>
-<HeatPump Pmax="1.0E7" eta_tech="0.3" Ttarget="5.0" Tsource="ground" position="vertical" depth="5.0" z1="10.0" alpha="0.07"/>
+<HeatPump Pmax="1.0E7" eta_tech="0.3" Ttarget="5.0" Tsource="air"/>
 </CoolSource>
 ```
 
-The input parameters for the CoolSource are the same as **HeatSource**. Ttarget is 5°C for CoolSource and 55°C for HeatSource.  If in the CoolSource tag there is a Substation, the results will be the same as a Substation in the HeatSource tag. 
+In the above example, the heat pump bringing refrigeration has a Ttarget of 5°C. 
 
 
 # Zone
 
 In each Tag **Building** there are as many Tags **Zones** as necessary to describe the building. Each **Zone** corresponds to a thermal zone and contains Walls, Roofs, Floors, Surfaces and ZoneSurfaces.
-Moreover, it contains the zone id, volume, the total losses due to linear and ponctual thermal bridges and if the zone is situated on the ground floor.  Ninf represents for each Zone a infiltration rate. 
+Moreover, it contains the zone id, volume, the total losses due to linear and punctual thermal bridges and if the zone is situated on the ground floor.
 
 ### Example 
 
 ```XML
-<Zone id="1" volume="1179.0686399999995" Psi="0.3" groundFloor="false" Ninf="0.7">
+<Zone id="1" volume="1179.0686399999995" Psi="0.3" groundFloor="false">
  <Occupants ...>
 <Walls ... >
 ...
@@ -217,8 +190,7 @@ In each Tag **Zone** there are as many Tags **Walls** as necessary to describe t
 ### Example 
 
 ```XML
-<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" 
-GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5" LongWaveEmissivity="0.5" >
+<Wall id="57" type="7" ShortWaveReflectance="0.2" GlazingRatio="0.3" GlazingGValue="0.7" GlazingUValue="1.4" OpenableRatio="0.5" LongWaveEmissivity="0.5" >
 <V0 x="156.28604298012556" y="2.6159466366386184" z="0.0"/>
 <V1 x="56.33630857784846" y="2.6159466366386184" z="0.0"/>
 <V2 x="56.33630857784846" y="2.6159466366386184" z="20.0"/> 
